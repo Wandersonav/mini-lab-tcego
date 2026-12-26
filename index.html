@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Lab TCE-GO</title>
+  <link rel = "Stylesheet" href = "layout.css">
+  <a href="https://www.tce.go.gov.br/" target = "_blank"> TCE GO</a>
+  <a href="https://www.w3schools.com/" target = "_blank"  class="patrocinado">teste</a>
+
+
+
+</head>
+<body>
+  <main>
+    <h1>Processos TCE-GO</h1>
+    <form id="formProc" autocomplete="off">
+      <input id="cod" autocomplete="off" placeholder="Ex.: 0001850-67.2026.5.01.0246" required />
+      <button type="submit">Cadastrar (POST)</button>
+    </form>
+    <button id="btnReload" type="button">Atualizar Lista (GET)</button>
+    <p class="status" id="msg"></p>
+    <ul id="lista" ></ul>
+
+    <div class = "painel">
+<div class = "painel1">
+  <h2>Sobre o Mini Lab TCE-GO</h2>
+  <p>Este mini laboratório foi desenvolvido para fins educacionais, com o objetivo de demonstrar a integração entre uma API RESTful e uma interface web. Ele permite cadastrar e listar processos do</p>
+    
+</div>
+<div class = "painel2">
+  <h2 class="filtros">Como funciona</h2>
+  <p>O mini laboratório utiliza uma API RESTful para gerenciar os processos do TCE-GO. A interface web permite que os usuários cadastrem novos processos e visualizem a</p>
+    </div>
+
+    </div>
+
+    <div class = "container">
+        <div class="caixa-fundo">Caixa 1 (Fundo)</div>
+        <div class="caixa-frente">Caixa 2 (Frente)</div>
+    </div>
+
+  </main>
+
+  <script>
+    const API = "http://127.0.0.1:8000/processos";
+    const msg = document.getElementById("msg");
+
+    async function carregar() {
+      try {
+        const resp = await fetch(API);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const dados = await resp.json();
+        document.getElementById("lista").innerHTML =
+          dados.map((p) => `<li><strong>${p.cod}</strong> — ${p.status}</li>`).join("");
+        msg.textContent = `OK: ${dados.length} processo(s) carregado(s).`;
+      } catch (err) {
+        msg.textContent = "Erro ao conectar na API (api.py está rodando?): " + err.message;
+      }
+    }
+
+    document.getElementById("formProc").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cod = document.getElementById("cod").value.trim();
+      try {
+        const resp = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cod, status: "CADASTRADO_WEB" })
+        });
+        if (resp.ok) {
+          e.target.reset();
+          carregar();
+        } else {
+          msg.textContent = "Erro no POST: HTTP " + resp.status;
+        }
+      } catch (err) {
+        msg.textContent = "Falha no POST (api.py está rodando?): " + err.message;
+      }
+    });
+
+    document.getElementById("btnReload").addEventListener("click", carregar);
+    carregar();
+  </script>
+</body>
+</html>

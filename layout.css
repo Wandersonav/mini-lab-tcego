@@ -1,0 +1,109 @@
+/* Linha 1 — Corpo inteiro da página: fonte sem serifa, largura máxima de 640px, centralizado (margin auto nas laterais + 28px em cima/baixo) e respiro interno lateral de 16px */
+body {
+  font-family: sans-serif; /* usa a fonte padrão sem serifa do sistema */
+  max-width: 640px;        /* impede que o conteúdo fique largo demais em monitores grandes (responsivo!) */
+  margin: 28px auto;       /* 28px em cima/baixo e 'auto' à esquerda/direita -> centraliza o bloco */
+  padding: 0 16px;         /* 0 em cima/baixo e 16px nas laterais -> evita texto colado na borda no celular */
+}
+
+/* Linha 2 — Formulário como contêiner Flexbox: coloca o input e o botão lado a lado com espaço entre eles */
+form {
+  display: flex;           /* ativa o Flexbox (itens filhos ficam em linha por padrão: row) */
+  gap: 8px;                /* espaçamento fixo de 8px entre os filhos (input e button) */
+  margin-bottom: 12px;     /* distância externa de 12px abaixo do formulário */
+}
+
+/* Linha 3 — Campo de texto: cresce para ocupar todo o espaço livre do Flexbox */
+input {
+  flex: 1;                 /* ocupa todo o espaço horizontal restante dentro do <form> */
+  padding: 8px;            /* espaçamento interno de 8px em todos os 4 lados */
+}
+
+/* Linha 4 — Botão: tamanho interno confortável e cursor de "mãozinha" ao passar o mouse */
+button {
+  padding: 8px 12px;       /* 8px em cima/baixo e 12px nas laterais */
+  cursor: pointer;         /* muda o ponteiro para mãozinha indicando que é clicável */
+}
+
+/* Linha 5 — Lista não ordenada (<ul>): recuo à esquerda para as bolinhas dos itens */
+ul {
+  padding-left: 18px;      /* afasta os marcadores (bullets) 18px da borda esquerda */
+}
+
+/* Linha 6 — Cada item da lista (<li>): espaçamento vertical e linha divisória cinza clara embaixo */
+li {
+  padding: 6px 0;                  /* 6px em cima/baixo e 0 nas laterais */
+  border-bottom: 1px solid #ddd;   /* borda inferior sólida de 1px em cinza claro (#ddd) */
+}
+
+/* Linha 7 — Seletor de CLASSE (.status): aplica só em elementos com class="status" */
+.status {
+  font-size: 13px;         /* tamanho da fonte de 13px */
+  color: #555;             /* cor do texto cinza escuro (#555) */
+  margin-bottom: 10px;     /* espaço externo de 10px abaixo do parágrafo */
+}
+
+/* Linha 8 — Seletor avançado FCC (fcc_019!): links (<a>) com atributo target="_blank" que NÃO possuem a classe .patrocinado */
+a[target="_blank"]:not(.patrocinado) {
+  background: #fedbdb;     /* fundo vermelho/rosa claro (#fedbdb) para destacar o link externo não patrocinado */
+  padding: 2px 6px;        /* respiro interno de 2px em cima/baixo e 6px nas laterais */
+}
+
+::selection {background: yellow; color: black; }
+
+#lista{
+  max-height: 110px; overflow: auto;
+}
+
+.painel {
+  display: flex;          /* ativa Flexbox */
+  flex-direction: row;    /* lado a lado (em telas grandes) */
+  gap: 12px;              /* espaço entre os 2 filhos */
+  align-items: flex-start;/* necessário para o sticky funcionar direito! */
+   max-height: 110px; overflow: auto;
+}
+
+.painel1, .painel2 {
+  flex: 1;                /* cada filho ocupa 50% da largura */
+  border: 1px solid #181717;
+  padding: 10px;
+}
+
+.filtros {
+  position: sticky;
+  top: 0;                 /* distância do topo ao colar */
+  background: #fef08a;    /* fundo amarelo para ver claramente */
+  padding: 6px;
+  
+}
+
+
+.container {
+  position: relative; /* Define o ponto de referência para os filhos */
+  width: 300px;
+  height: 250px;
+}
+
+.caixa-fundo {
+  position: relative; /* <-- Agora o z-index passa a valer! */
+  width: 200px;
+  height: 200px;
+  background-color: #3498db;
+  color: white;
+  padding: 15px;
+    z-index: 2; 
+}
+
+
+.caixa-frente {
+  position: absolute; /* Permite sobrepor e mover livremente */
+  top: 60px;          /* Distância do topo do container */
+  left: 60px;         /* Distância da esquerda do container */
+  z-index: 1;         /* Garante que fique na frente */
+  
+  width: 200px;
+  height: 200px;
+  background-color: #e74c3c;
+  color: white;
+  padding: 15px;
+}
