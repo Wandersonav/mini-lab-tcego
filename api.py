@@ -32,6 +32,14 @@ class ApiHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(html)))
             self.end_headers()
             self.wfile.write(html)
+        elif self.path == "/layout.css":
+            with open("layout.css", "rb") as f:
+                css = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/css; charset=utf-8")
+            self.send_header("Content-Length", str(len(css)))
+            self.end_headers()
+            self.wfile.write(css)
         elif self.path == "/processos":
             self._send_json(200, PROCESSOS)  # 200 OK
         else:
