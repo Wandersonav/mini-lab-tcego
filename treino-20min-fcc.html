@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino 20 min FCC — Mini-Lab TCE-GO</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #182230;
+    --muted: #5a687c;
+    --border: #d7dfeb;
+    --primary: #1d4ed8;
+    --primary-soft: #e8efff;
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --err: #b91c1c;
+    --err-soft: #fee2e2;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1220;
+    --card: #131c2e;
+    --text: #e6edf7;
+    --muted: #93a4bc;
+    --border: #27344d;
+    --primary: #60a5fa;
+    --primary-soft: #172a4a;
+    --ok: #4ade80;
+    --ok-soft: #0d2b1d;
+    --err: #f87171;
+    --err-soft: #361519;
+    --warn: #fbbf24;
+    --warn-soft: #33240a;
+    --code-bg: #070d18;
+    --code-text: #e2e8f0;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .brand small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    flex-wrap: wrap;
+  }
+  #timerDisplay {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 20px;
+    font-weight: 800;
+    min-width: 68px;
+    text-align: center;
+    color: var(--primary);
+  }
+  .phase-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .phase-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .stats-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    flex-wrap: wrap;
+  }
+  .badge {
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+  .badge.err { background: var(--err-soft); color: var(--err); border-color: transparent; }
+  button {
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 11px;
+    transition: transform 0.06s ease, background 0.15s ease;
+  }
+  button:hover { background: var(--primary-soft); }
+  button:active { transform: scale(0.98); }
+  button.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  button.primary:hover { filter: brightness(1.06); background: var(--primary); }
+  button.ok-btn { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+  button.err-btn { background: var(--err-soft); color: var(--err); border-color: var(--err); }
+  button.sm { padding: 4px 8px; font-size: 12px; }
+
+  nav.tabs {
+    max-width: 1120px;
+    margin: 14px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 13px;
+    background: var(--card);
+    color: var(--muted);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  main {
+    max-width: 1120px;
+    margin: 14px auto 40px;
+    padding: 0 16px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .tip {
+    background: var(--warn-soft);
+    border-left: 4px solid var(--warn);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  pre.code, textarea.code-edit {
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: ui-monospace, Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 12px 14px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 8px 0;
+    border: 1px solid #263248;
+    width: 100%;
+  }
+  textarea.code-edit {
+    min-height: 120px;
+    resize: vertical;
+  }
+  input[type="text"], input[type="number"], textarea.sql-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13px;
+  }
+  textarea.sql-input {
+    min-height: 58px;
+    resize: vertical;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+    white-space: pre-wrap;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+  .feedback.err { background: var(--err-soft); border-left: 4px solid var(--err); }
+  .feedback.info { background: var(--primary-soft); border-left: 4px solid var(--primary); }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-right: 6px;
+  }
+  /* CSS Box Model Simulator */
+  .sim-stage {
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+    overflow: auto;
+  }
+  .box-margin {
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px dashed #d97706;
+    display: inline-block;
+    position: relative;
+  }
+  .box-el {
+    background: rgba(29, 78, 216, 0.18);
+    border-style: solid;
+    border-color: #1d4ed8;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .slider-row {
+    display: grid;
+    grid-template-columns: 95px 1fr 52px;
+    align-items: center;
+    gap: 8px;
+    margin: 7px 0;
+    font-size: 13px;
+  }
+  .formula-box {
+    margin-top: 10px;
+    background: var(--primary-soft);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12.5px;
+  }
+  /* Files Table */
+  .file-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-bottom: 8px;
+    background: var(--bg);
+  }
+  .file-item.marked-ok { border-color: var(--ok); background: var(--ok-soft); }
+  .file-item.marked-err { border-color: var(--err); background: var(--err-soft); }
+  .answer-reveal {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: var(--card);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    display: none;
+  }
+  .answer-reveal.show { display: block; }
+  code.inline {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12.5px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .history-line {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>Treino 20 min FCC — Mini-Lab TCE-GO</h1>
+      <small>Método PRIMM (Predict → Run → Investigate) · 100% offline</small>
+    </div>
+
+    <div class="timer-box">
+      <span id="timerDisplay">20:00</span>
+      <button type="button" class="sm primary" id="btnStart">▶ Iniciar</button>
+      <button type="button" class="sm" id="btnPause">⏸ Pausar</button>
+      <button type="button" class="sm" id="btnReset">↺ Zerar</button>
+      <span class="phase-pill" id="phase1">0–5m Folha</span>
+      <span class="phase-pill" id="phase2">5–15m Predict→Run</span>
+      <span class="phase-pill" id="phase3">15–20m Variação</span>
+    </div>
+
+    <div class="stats-box">
+      <span class="badge ok" id="statOk">✅ 0</span>
+      <span class="badge err" id="statErr">❌ 0</span>
+      <span class="badge" id="statPct">0%</span>
+      <span class="badge" id="statDays">📅 0d</span>
+      <button type="button" class="sm" id="btnTheme" title="Alternar tema claro/escuro">🌗 Tema</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button type="button" class="tab-btn active" data-tab="js">1. JS Arrays &amp; Laços (8)</button>
+  <button type="button" class="tab-btn" data-tab="css">2. CSS Box Model (5)</button>
+  <button type="button" class="tab-btn" data-tab="req">3. Requisitos RF × RNF (12)</button>
+  <button type="button" class="tab-btn" data-tab="files">4. Arquivos (18)</button>
+  <button type="button" class="tab-btn" data-tab="sql">5. SQL DCL GRANT (6)</button>
+</nav>
+
+<main>
+  <!-- ABA 1: JS ARRAYS & LACOS -->
+  <section class="panel active" id="panel-js">
+    <div class="tip">
+      <strong>Como usar (PRIMM — ciência da computação):</strong>
+      antes de clicar em <em>Rodar e Conferir</em>, faça a <strong>tabela de variáveis no papel</strong> e digite a saída exata prevista. Depois use <em>Testar Micro-variação</em> para mudar um detalhe (ex.: <code class="inline">&lt;</code> → <code class="inline">&lt;=</code>) e ver o efeito na hora.
+    </div>
+    <div id="jsList"></div>
+  </section>
+
+  <!-- ABA 2: CSS BOX MODEL -->
+  <section class="panel" id="panel-css">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:17px;">Simulador Visual ao Vivo — <code class="inline">content-box</code> × <code class="inline">border-box</code></h2>
+      <div class="tip" style="margin-bottom:10px;">
+        <strong>Regra de ouro FCC:</strong>
+        <code class="inline">content-box</code> (padrão) <strong>soma</strong> <code class="inline">padding</code> e <code class="inline">border</code> por fora do <code class="inline">width</code>.
+        <code class="inline">border-box</code> mantém a largura final igual ao <code class="inline">width</code>.
+        A <code class="inline">margin</code> <strong>nunca</strong> entra no cálculo da caixa (é espaço externo).
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="row" style="margin-top:0;margin-bottom:10px;">
+            <button type="button" id="btnContentBox" class="primary">content-box (padrão)</button>
+            <button type="button" id="btnBorderBox">border-box</button>
+          </div>
+          <div class="slider-row">
+            <label for="sWidth">width</label>
+            <input type="range" id="sWidth" min="100" max="320" step="10" value="200">
+            <strong id="vWidth">200px</strong>
+          </div>
+          <div class="slider-row">
+            <label for="sPad">padding</label>
+            <input type="range" id="sPad" min="0" max="40" step="5" value="20">
+            <strong id="vPad">20px</strong>
+          </div>
+          <div class="slider-row">
+            <label for="sBorder">border</label>
+            <input type="range" id="sBorder" min="0" max="20" step="1" value="5">
+            <strong id="vBorder">5px</strong>
+          </div>
+          <div class="slider-row">
+            <label for="sMargin">margin</label>
+            <input type="range" id="sMargin" min="0" max="30" step="5" value="15">
+            <strong id="vMargin">15px</strong>
+          </div>
+          <div class="formula-box" id="cssFormula"></div>
+        </div>
+        <div class="sim-stage">
+          <div class="box-margin" id="simMargin">
+            <div class="box-el" id="simBox">conteúdo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:14px 0 8px;font-size:15px;">5 Desafios Numéricos (Estilo FCC Médio)</h3>
+    <div id="cssQuizList"></div>
+  </section>
+
+  <!-- ABA 3: RF x RNF -->
+  <section class="panel" id="panel-req">
+    <div class="tip">
+      <strong>Teste das 2 perguntas:</strong>
+      <strong>RF</strong> = <em>O QUÊ o sistema FAZ</em> (serviço, ação, regra de negócio).
+      <strong>RNF</strong> = <em>COMO / QUÃO BEM / RESTRIÇÃO</em> (desempenho, disponibilidade, segurança técnica, norma, acessibilidade WCAG/eMAG, plataforma).
+    </div>
+    <div id="reqList"></div>
+  </section>
+
+  <!-- ABA 4: ARQUIVOS -->
+  <section class="panel" id="panel-files">
+    <div class="card" style="padding:12px 16px;">
+      <div class="row" style="margin-top:0;justify-content:space-between;">
+        <div class="row" style="margin-top:0;">
+          <strong style="font-size:13px;">Plataforma:</strong>
+          <button type="button" class="sm primary" data-plat="Todos">Todos (18)</button>
+          <button type="button" class="sm" data-plat="Linux">Linux</button>
+          <button type="button" class="sm" data-plat="Windows">Windows</button>
+          <button type="button" class="sm" data-plat="Docker">Docker</button>
+          <button type="button" class="sm" data-plat="Kubernetes">Kubernetes</button>
+        </div>
+        <div class="row" style="margin-top:0;">
+          <button type="button" class="sm" id="btnFilesOnlyWrong">🔄 Refazer só errados</button>
+          <button type="button" class="sm" id="btnFilesShowAll">↺ Mostrar todos</button>
+        </div>
+      </div>
+      <div class="history-line" id="filesSummary">Modo Folha em Branco: digite o caminho/arquivo de cabeça ou clique em Revelar e marque ✅ / ❌.</div>
+    </div>
+    <div id="filesList"></div>
+  </section>
+
+  <!-- ABA 5: SQL DCL -->
+  <section class="panel" id="panel-sql">
+    <div class="tip">
+      <strong>Regra DCL (SQL ANSI):</strong>
+      conceder usa sempre <strong><code class="inline">GRANT ... TO ...;</code></strong> ·
+      retirar usa sempre <strong><code class="inline">REVOKE ... FROM ...;</code></strong> ·
+      não esqueça o <strong><code class="inline">;</code></strong> no final e o nome do objeto com <strong><code class="inline">ON tabela</code></strong> quando for privilégio direto (papel/role não usa <code class="inline">ON</code>).
+    </div>
+    <div id="sqlList"></div>
+  </section>
+
+  <div class="card" style="margin-top:18px;padding:12px 16px;">
+    <div class="row" style="margin-top:0;justify-content:space-between;">
+      <span class="history-line" id="historyText" style="margin:0;">Histórico de treinos salvo neste navegador.</span>
+      <button type="button" class="sm" id="btnMarkDay">✅ Registrar dia concluído</button>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const STORAGE_KEY = "mini_lab_treino20_v1";
+  const DEFAULT_SECONDS = 20 * 60;
+
+  let state = {
+    theme: "light",
+    days: [],
+    ok: 0,
+    err: 0,
+    fileMarks: {}
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      state = { ...state, ...saved };
+      if (!Array.isArray(state.days)) state.days = [];
+      if (!state.fileMarks || typeof state.fileMarks !== "object") state.fileMarks = {};
+    }
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light");
+  }
+  applyTheme();
+
+  function updateStats() {
+    const total = state.ok + state.err;
+    const pct = total ? Math.round((state.ok / total) * 100) : 0;
+    document.getElementById("statOk").textContent = "✅ " + state.ok;
+    document.getElementById("statErr").textContent = "❌ " + state.err;
+    document.getElementById("statPct").textContent = pct + "%";
+    document.getElementById("statDays").textContent = "📅 " + state.days.length + "d";
+    const h = document.getElementById("historyText");
+    h.textContent = state.days.length
+      ? "Dias treinados (" + state.days.length + "): " + state.days.slice(-10).join(", ")
+      : "Nenhum dia concluído ainda — clique em 'Registrar dia concluído' ao fechar os 20 min.";
+  }
+
+  function recordResult(isOk) {
+    if (isOk) state.ok++;
+    else state.err++;
+    saveState();
+    updateStats();
+  }
+
+  document.getElementById("btnTheme").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    saveState();
+  });
+
+  document.getElementById("btnMarkDay").addEventListener("click", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    if (!state.days.includes(today)) {
+      state.days.push(today);
+      saveState();
+      updateStats();
+    }
+    const btn = document.getElementById("btnMarkDay");
+    btn.textContent = "✅ Dia " + today + " registrado!";
+    setTimeout(() => { btn.textContent = "✅ Registrar dia concluído"; }, 2200);
+  });
+
+  // ===== CRONOMETRO 20:00 =====
+  let remaining = DEFAULT_SECONDS;
+  let timerId = null;
+
+  function renderTimer() {
+    const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const s = String(remaining % 60).padStart(2, "0");
+    document.getElementById("timerDisplay").textContent = m + ":" + s;
+    const elapsed = DEFAULT_SECONDS - remaining;
+    const p1 = document.getElementById("phase1");
+    const p2 = document.getElementById("phase2");
+    const p3 = document.getElementById("phase3");
+    [p1, p2, p3].forEach((el) => el.classList.remove("active"));
+    if (elapsed > 0 || timerId) {
+      if (elapsed < 300) p1.classList.add("active");
+      else if (elapsed < 900) p2.classList.add("active");
+      else p3.classList.add("active");
+    }
+  }
+  renderTimer();
+
+  document.getElementById("btnStart").addEventListener("click", () => {
+    if (timerId || remaining <= 0) return;
+    timerId = setInterval(() => {
+      remaining--;
+      if (remaining <= 0) {
+        remaining = 0;
+        clearInterval(timerId);
+        timerId = null;
+      }
+      renderTimer();
+    }, 1000);
+    renderTimer();
+  });
+  document.getElementById("btnPause").addEventListener("click", () => {
+    if (timerId) { clearInterval(timerId); timerId = null; renderTimer(); }
+  });
+  document.getElementById("btnReset").addEventListener("click", () => {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    remaining = DEFAULT_SECONDS;
+    renderTimer();
+  });
+
+  // ===== ABAS =====
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // ===== ABA 1: 8 DESAFIOS JS (PRIMM) =====
+  const JS_CHALLENGES = [
+    {
+      id: "js1",
+      tag: "Array · push / pop / shift",
+      title: "Desafio 1 — Pilha e Fila em Array",
+      code:
+`const fila = [10, 20, 30];
+fila.push(40);
+fila.shift();
+fila.pop();
+fila.unshift(5);
+console.log(fila.join("-"));`,
+      expected: "5-20-30",
+      explain: "1) push(40) → [10,20,30,40]\n2) shift() remove o 1º (10) → [20,30,40]\n3) pop() remove o último (40) → [20,30]\n4) unshift(5) adiciona no início → [5,20,30]\njoin('-') imprime: 5-20-30"
+    },
+    {
+      id: "js2",
+      tag: "Array · slice × splice",
+      title: "Desafio 2 — Cópia vs. Mutação",
+      code:
+`const letras = ["a", "b", "c", "d", "e"];
+const parte = letras.slice(1, 3);
+letras.splice(2, 1, "X");
+console.log(parte.join("") + "|" + letras.join(""));`,
+      expected: "bc|abXde",
+      explain: "slice(1, 3) NÃO altera o array e NÃO inclui o índice 3 → ['b','c'].\nsplice(2, 1, 'X') altera 'letras' no índice 2: remove 1 item ('c') e insere 'X' → ['a','b','X','d','e'].\nSaída: bc|abXde"
+    },
+    {
+      id: "js3",
+      tag: "Laço for · < vs <=",
+      title: "Desafio 3 — Acumulador com Passo 2",
+      code:
+`let soma = 0;
+for (let i = 1; i <= 5; i += 2) {
+  soma += i;
+}
+console.log(soma);`,
+      expected: "9",
+      explain: "Volta 1: i=1 (<=5 V) → soma=1\nVolta 2: i=3 (<=5 V) → soma=4\nVolta 3: i=5 (<=5 V) → soma=9\nVolta 4: i=7 (<=5 F) → para.\nSaída: 9"
+    },
+    {
+      id: "js4",
+      tag: "Laço while · contador",
+      title: "Desafio 4 — Contagem com Condição de Parada",
+      code:
+`let i = 0;
+let cont = 0;
+while (i < 10) {
+  if (i % 3 === 0) cont++;
+  i++;
+}
+console.log(cont);`,
+      expected: "4",
+      explain: "Valores de i entre 0 e 9 divisíveis por 3 (resto 0): 0, 3, 6 e 9 → 4 vezes!\nArmadilha clássica FCC: esquecer que 0 % 3 === 0."
+    },
+    {
+      id: "js5",
+      tag: "Operadores · i++ vs ++i",
+      title: "Desafio 5 — Pós-incremento × Pré-incremento",
+      code:
+`let x = 3;
+let a = x++;
+let b = ++x;
+console.log(a + "," + b + "," + x);`,
+      expected: "3,5,5",
+      explain: "x começa em 3.\na = x++ → usa 3 em 'a' e depois x vira 4.\nb = ++x → primeiro x vira 5 e depois usa 5 em 'b'.\nSaída: 3,5,5"
+    },
+    {
+      id: "js6",
+      tag: "Coerção de tipos",
+      title: "Desafio 6 — Armadilha da String com + e -",
+      code:
+`const r1 = "5" + 2;
+const r2 = "5" - 2;
+const r3 = "5" + 2 - 1;
+console.log(r1 + "|" + r2 + "|" + r3);`,
+      expected: "52|3|51",
+      explain: "O operador '+' concatena quando há string: '5' + 2 = '52'.\nO operador '-' força número: '5' - 2 = 3.\nEm r3: ('5' + 2) vira '52', e '52' - 1 vira 51!"
+    },
+    {
+      id: "js7",
+      tag: "DOM / Texto acumulado",
+      title: "Desafio 7 — Estilo FCC (<p id='exibe'>)",
+      code:
+`const nums = [2, 4, 6];
+let texto = "";
+for (let i = nums.length - 1; i >= 0; i--) {
+  texto += nums[i] * 2;
+  if (i > 0) texto += " ";
+}
+console.log(texto);`,
+      expected: "12 8 4",
+      explain: "O laço percorre de trás para frente: i=2 (6*2=12), i=1 (4*2=8), i=0 (2*2=4).\nO if (i > 0) evita espaço extra no fim.\nSaída: 12 8 4"
+    },
+    {
+      id: "js8",
+      tag: "Array · length & índice",
+      title: "Desafio 8 — Matriz 2D e Índice Zero",
+      code:
+`const m = [[1, 2], [3, 4], [5, 6]];
+let total = 0;
+for (let i = 0; i < m.length; i++) {
+  total += m[i][1];
+}
+console.log(total);`,
+      expected: "12",
+      explain: "Índice [1] é a SEGUNDA coluna de cada linha: m[0][1]=2, m[1][1]=4, m[2][1]=6.\nSoma = 2 + 4 + 6 = 12."
+    }
+  ];
+
+  function runUserJs(codeStr) {
+    const out = [];
+    const fakeConsole = {
+      log: (...args) => out.push(args.map((v) => typeof v === "object" ? JSON.stringify(v) : String(v)).join(" "))
+    };
+    const fn = new Function("console", codeStr);
+    fn(fakeConsole);
+    return out.join("\n").trim();
+  }
+
+  const jsList = document.getElementById("jsList");
+  JS_CHALLENGES.forEach((ch) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      `<div><span class="tag">${escHtml(ch.tag)}</span><strong>${escHtml(ch.title)}</strong></div>` +
+      `<pre class="code" id="pre-${ch.id}">${escHtml(ch.code)}</pre>` +
+      `<textarea class="code-edit" id="edit-${ch.id}" style="display:none;">${escHtml(ch.code)}</textarea>` +
+      `<label style="font-size:12px;color:var(--muted);display:block;margin-top:6px;">Sua previsão exata (faça a tabela de variáveis no papel antes):</label>` +
+      `<input type="text" id="pred-${ch.id}" placeholder="Ex.: 10-20-30">` +
+      `<div class="row">` +
+        `<button type="button" class="primary" id="run-${ch.id}">▶ Rodar e Conferir</button>` +
+        `<button type="button" id="toggle-${ch.id}">✏️ Testar Micro-variação</button>` +
+        `<button type="button" id="restore-${ch.id}" style="display:none;">↺ Restaurar original</button>` +
+      `</div>` +
+      `<div class="feedback" id="fb-${ch.id}"></div>`;
+    jsList.appendChild(card);
+
+    let editMode = false;
+    let counted = false;
+    const pre = document.getElementById("pre-" + ch.id);
+    const edit = document.getElementById("edit-" + ch.id);
+    const pred = document.getElementById("pred-" + ch.id);
+    const fb = document.getElementById("fb-" + ch.id);
+    const restoreBtn = document.getElementById("restore-" + ch.id);
+
+    document.getElementById("toggle-" + ch.id).addEventListener("click", () => {
+      editMode = !editMode;
+      pre.style.display = editMode ? "none" : "block";
+      edit.style.display = editMode ? "block" : "none";
+      restoreBtn.style.display = editMode ? "inline-block" : "none";
+      if (editMode) edit.focus();
+    });
+    restoreBtn.addEventListener("click", () => { edit.value = ch.code; });
+
+    document.getElementById("run-" + ch.id).addEventListener("click", () => {
+      const src = editMode ? edit.value : ch.code;
+      let actual = "";
+      try {
+        actual = runUserJs(src);
+      } catch (err) {
+        fb.className = "feedback show err";
+        fb.textContent = "Erro ao executar o código: " + err.message;
+        return;
+      }
+      const userPred = pred.value.trim();
+      if (editMode && src.trim() !== ch.code.trim()) {
+        fb.className = "feedback show info";
+        fb.textContent = "🧪 Micro-variação executada!\nSaída real: " + actual +
+          (userPred ? ("\nSua previsão: " + userPred + (userPred === actual ? " (✅ bateu!)" : " (❌ diferente)")) : "");
+        return;
+      }
+      const ok = userPred === actual;
+      if (!counted && userPred.length > 0) {
+        counted = true;
+        recordResult(ok);
+      }
+      fb.className = "feedback show " + (ok ? "ok" : "err");
+      fb.textContent = (ok ? "✅ Acertou! " : "❌ Não bateu. ") +
+        "Saída real: " + actual +
+        (userPred ? (" | Sua previsão: " + userPred) : " (dica: digite sua previsão antes de rodar!)") +
+        "\n\nPasso a passo:\n" + ch.explain;
+    });
+  });
+
+  // ===== ABA 2: CSS BOX MODEL =====
+  let boxSizing = "content-box";
+  const sWidth = document.getElementById("sWidth");
+  const sPad = document.getElementById("sPad");
+  const sBorder = document.getElementById("sBorder");
+  const sMargin = document.getElementById("sMargin");
+  const simBox = document.getElementById("simBox");
+  const simMargin = document.getElementById("simMargin");
+  const cssFormula = document.getElementById("cssFormula");
+  const btnContentBox = document.getElementById("btnContentBox");
+  const btnBorderBox = document.getElementById("btnBorderBox");
+
+  function updateBoxSim() {
+    const w = Number(sWidth.value);
+    const p = Number(sPad.value);
+    const b = Number(sBorder.value);
+    const m = Number(sMargin.value);
+    document.getElementById("vWidth").textContent = w + "px";
+    document.getElementById("vPad").textContent = p + "px";
+    document.getElementById("vBorder").textContent = b + "px";
+    document.getElementById("vMargin").textContent = m + "px";
+
+    simMargin.style.padding = m + "px";
+    simBox.style.boxSizing = boxSizing;
+    simBox.style.width = w + "px";
+    simBox.style.padding = p + "px";
+    simBox.style.borderWidth = b + "px";
+    simBox.style.height = "90px";
+
+    const totalW = boxSizing === "content-box" ? w + 2 * p + 2 * b : w;
+    const contentW = boxSizing === "content-box" ? w : Math.max(0, w - 2 * p - 2 * b);
+    simBox.textContent = "conteúdo: " + contentW + "px\ncaixa total: " + totalW + "px";
+    cssFormula.innerHTML =
+      boxSizing === "content-box"
+        ? `<strong>content-box (padrão):</strong><br>Largura total = ${w} + (${p}×2) + (${b}×2) = <strong>${totalW}px</strong><br>Área de conteúdo = <strong>${contentW}px</strong> · margin (${m}×2 = ${m * 2}px) fica FORA da caixa.`
+        : `<strong>border-box:</strong><br>Largura total = width declarado = <strong>${totalW}px</strong><br>Área de conteúdo = ${w} − (${p}×2) − (${b}×2) = <strong>${contentW}px</strong> · margin (${m}×2 = ${m * 2}px) fica FORA da caixa.`;
+  }
+  btnContentBox.addEventListener("click", () => {
+    boxSizing = "content-box";
+    btnContentBox.classList.add("primary");
+    btnBorderBox.classList.remove("primary");
+    updateBoxSim();
+  });
+  btnBorderBox.addEventListener("click", () => {
+    boxSizing = "border-box";
+    btnBorderBox.classList.add("primary");
+    btnContentBox.classList.remove("primary");
+    updateBoxSim();
+  });
+  [sWidth, sPad, sBorder, sMargin].forEach((el) => el.addEventListener("input", updateBoxSim));
+  updateBoxSim();
+
+  const CSS_QUIZ = [
+    {
+      id: "c1",
+      q: "box-sizing: content-box; width: 200px; padding: 10px; border: 5px solid #000; margin: 20px;",
+      ask: "Qual a largura TOTAL da caixa (sem margin)?",
+      ans: 230,
+      exp: "content-box soma padding e border dos 2 lados: 200 + (10×2) + (5×2) = 230px. Margin (20px) NÃO entra!"
+    },
+    {
+      id: "c2",
+      q: "box-sizing: border-box; width: 200px; padding: 15px; border: 5px solid #000;",
+      ask: "Qual a largura TOTAL da caixa?",
+      ans: 200,
+      exp: "Com border-box, padding e border já estão incluídos dentro dos 200px declarados."
+    },
+    {
+      id: "c3",
+      q: "box-sizing: border-box; width: 300px; padding: 20px; border: 10px solid #000;",
+      ask: "Qual a largura apenas da ÁREA DE CONTEÚDO?",
+      ans: 240,
+      exp: "300 − (20×2) − (10×2) = 300 − 40 − 20 = 240px."
+    },
+    {
+      id: "c4",
+      q: "width: 150px; padding: 0 12px; border-left: 4px solid; border-right: 4px solid; (sem box-sizing declarado)",
+      ask: "Qual a largura TOTAL da caixa?",
+      ans: 182,
+      exp: "Sem declarar box-sizing, o padrão é content-box! 150 + (12×2) + 4 + 4 = 182px."
+    },
+    {
+      id: "c5",
+      q: "box-sizing: content-box; width: 100px; padding: 10px 20px; border: 2px solid; margin: 50px;",
+      ask: "Atenção ao padding (topo/baixo 10px, esq/dir 20px). Qual a largura TOTAL da caixa?",
+      ans: 144,
+      exp: "Para largura, usa-se o padding horizontal (20px×2): 100 + 40 + (2×2) = 144px."
+    }
+  ];
+
+  const cssQuizList = document.getElementById("cssQuizList");
+  CSS_QUIZ.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      `<strong>CSS ${idx + 1}:</strong> ${escHtml(item.ask)}` +
+      `<pre class="code">${escHtml(item.q)}</pre>` +
+      `<div class="row">` +
+        `<input type="number" id="in-${item.id}" placeholder="Resposta em px (só número)" style="max-width:220px;">` +
+        `<button type="button" class="primary" id="chk-${item.id}">Conferir</button>` +
+      `</div>` +
+      `<div class="feedback" id="fb-${item.id}"></div>`;
+    cssQuizList.appendChild(card);
+
+    let counted = false;
+    document.getElementById("chk-" + item.id).addEventListener("click", () => {
+      const val = Number(document.getElementById("in-" + item.id).value);
+      const fb = document.getElementById("fb-" + item.id);
+      if (!document.getElementById("in-" + item.id).value.trim()) {
+        fb.className = "feedback show info";
+        fb.textContent = "Digite um valor numérico em pixels antes de conferir.";
+        return;
+      }
+      const ok = val === item.ans;
+      if (!counted) { counted = true; recordResult(ok); }
+      fb.className = "feedback show " + (ok ? "ok" : "err");
+      fb.textContent = (ok ? "✅ Correto! " : "❌ Incorreto (você respondeu " + val + "px). ") +
+        "Resposta: " + item.ans + "px.\n" + item.exp;
+    });
+  });
+
+  // ===== ABA 3: RF x RNF =====
+  const REQ_ITEMS = [
+    { txt: "O sistema deve emitir guia de recolhimento em PDF com código de barras após a validação dos dados.", ans: "RF", exp: "Serviço/ação executada pelo sistema (O QUÊ faz)." },
+    { txt: "Todas as imagens exibidas no portal devem possuir texto alternativo (atributo alt) para leitores de tela.", ans: "RNF", exp: "Pegadinha clássica FCC! Acessibilidade (WCAG/eMAG) é RNF, mesmo falando de elemento visual." },
+    { txt: "O sistema deve bloquear a conta do usuário após 3 tentativas consecutivas de senha inválida.", ans: "RF", exp: "Regra de negócio executada pela aplicação (comportamento funcional)." },
+    { txt: "O tempo de resposta das consultas públicas deve ser inferior a 2 segundos para 95% das requisições.", ans: "RNF", exp: "Requisito de desempenho (QUÃO BEM faz)." },
+    { txt: "As senhas armazenadas no banco devem utilizar hash seguro (Argon2 ou bcrypt) e o tráfego usar TLS 1.3.", ans: "RNF", exp: "Restrição/padrão técnico de segurança." },
+    { txt: "O usuário deve poder filtrar processos por número, órgão, exercício e situação.", ans: "RF", exp: "Funcionalidade direta disponível ao usuário." },
+    { txt: "Os vídeos institucionais devem disponibilizar legendas sincronizadas em arquivo WebVTT.", ans: "RNF", exp: "Acessibilidade (WCAG/eMAG) → sempre RNF na FCC!" },
+    { txt: "O sistema deve operar em navegadores modernos (Chrome, Firefox e Edge) sem necessidade de plugins.", ans: "RNF", exp: "Portabilidade / compatibilidade de ambiente." },
+    { txt: "O sistema deve permitir o cálculo automático de multa proporcional ao atraso na prestação de contas.", ans: "RF", exp: "Regra de negócio / processamento funcional." },
+    { txt: "A aplicação deve atingir disponibilidade mínima de 99,9% ao mês e RPO máximo de 15 minutos.", ans: "RNF", exp: "Disponibilidade e recuperação de desastres (qualidade/operação)." },
+    { txt: "Todas as funcionalidades devem ser acessíveis utilizando apenas o teclado, sem exigir mouse.", ans: "RNF", exp: "Usabilidade / acessibilidade → RNF." },
+    { txt: "Ao excluir um servidor lotado, o sistema deve impedir a operação caso existam processos pendentes.", ans: "RF", exp: "Restrição de regra de negócio sobre uma ação do sistema (RF)." }
+  ];
+
+  const reqList = document.getElementById("reqList");
+  REQ_ITEMS.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.padding = "12px 14px";
+    card.innerHTML =
+      `<div style="font-size:14px;"><strong>${idx + 1}.</strong> ${escHtml(item.txt)}</div>` +
+      `<div class="row">` +
+        `<button type="button" id="rf-${idx}">RF — O QUÊ faz</button>` +
+        `<button type="button" id="rnf-${idx}">RNF — COMO / Restrição</button>` +
+      `</div>` +
+      `<div class="feedback" id="rfb-${idx}"></div>`;
+    reqList.appendChild(card);
+
+    let counted = false;
+    function pick(choice) {
+      const ok = choice === item.ans;
+      if (!counted) { counted = true; recordResult(ok); }
+      const fb = document.getElementById("rfb-" + idx);
+      fb.className = "feedback show " + (ok ? "ok" : "err");
+      fb.textContent = (ok ? "✅ Correto! " : "❌ Errado. ") + "Gabarito: " + item.ans + ". " + item.exp;
+    }
+    document.getElementById("rf-" + idx).addEventListener("click", () => pick("RF"));
+    document.getElementById("rnf-" + idx).addEventListener("click", () => pick("RNF"));
+  });
+
+  // ===== ABA 4: ARQUIVOS =====
+  const FILES = [
+    { id: "f1", plat: "Linux", q: "Configurações e aliases do Bash do usuário (shell interativo NÃO-login)", a: "~/.bashrc", extra: "Para shell de login usa-se ~/.bash_profile ou /etc/profile." },
+    { id: "f2", plat: "Linux", q: "Variáveis de ambiente globais carregadas em shell de login para todos os usuários", a: "/etc/profile", extra: "Complementado por scripts em /etc/profile.d/*.sh." },
+    { id: "f3", plat: "Linux", q: "Cadastro de contas de usuários (nome, UID, GID, diretório home e shell)", a: "/etc/passwd", extra: "Legível por todos os usuários; NÃO guarda mais o hash da senha." },
+    { id: "f4", plat: "Linux", q: "Hashes das senhas dos usuários e políticas de expiração (acesso restrito ao root)", a: "/etc/shadow", extra: "Substituiu a senha em texto/hash que ficava no /etc/passwd." },
+    { id: "f5", plat: "Linux", q: "Mapeamento estático local entre endereço IP e nome de host (prioridade antes do DNS)", a: "/etc/hosts", extra: "Usado em testes locais e resolução sem servidor DNS." },
+    { id: "f6", plat: "Linux", q: "Endereços dos servidores DNS utilizados pelo sistema (diretiva nameserver)", a: "/etc/resolv.conf", extra: "Ex.: nameserver 8.8.8.8." },
+    { id: "f7", plat: "Linux", q: "Tabela de montagem automática de partições e sistemas de arquivos no boot", a: "/etc/fstab", extra: "Colunas: dispositivo, ponto de montagem, tipo, opções, dump, pass." },
+    { id: "f8", plat: "Linux", q: "Agendamento de tarefas periódicas do sistema (formato: min hora dia mês sem comando)", a: "/etc/crontab", extra: "Tarefas individuais usam o comando crontab -e." },
+    { id: "f9", plat: "Linux", q: "Diretório padrão onde ficam armazenados arquivos de log do sistema e serviços", a: "/var/log/", extra: "Ex.: syslog, auth.log, messages, nginx/access.log." },
+    { id: "f10", plat: "Linux", q: "Sistema de arquivos virtual em RAM com informações de processos e do kernel", a: "/proc/", extra: "Ex.: /proc/cpuinfo, /proc/meminfo, /proc/<PID>." },
+    { id: "f11", plat: "Linux", q: "Comando para dar leitura/escrita ao dono e só leitura ao grupo e outros em trf4r.sh", a: "chmod 644 trf4r.sh", extra: "r=4, w=2, x=1 → dono=6 (rw-), grupo=4 (r--), outros=4 (r--)." },
+    { id: "f12", plat: "Windows", q: "Arquivo equivalente ao /etc/hosts no Windows para mapeamento estático IP ↔ nome", a: "C:\\Windows\\System32\\drivers\\etc\\hosts", extra: "Mesmo formato de colunas do Linux." },
+    { id: "f13", plat: "Windows", q: "Hierarquia do Registro (regedit) válida para toda a máquina vs. usuário logado", a: "HKLM e HKCU", extra: "HKLM = HKEY_LOCAL_MACHINE (global); HKCU = HKEY_CURRENT_USER (perfil atual)." },
+    { id: "f14", plat: "Windows", q: "Variável do PowerShell que aponta para o script de perfil carregado ao abrir o shell", a: "$PROFILE", extra: "Equivalente ao ~/.bashrc do Linux (Microsoft.PowerShell_profile.ps1)." },
+    { id: "f15", plat: "Docker", q: "Receita em texto usada pelo docker build para montar uma imagem", a: "Dockerfile", extra: "Instruções-chave: FROM, WORKDIR, COPY, RUN, EXPOSE, CMD/ENTRYPOINT." },
+    { id: "f16", plat: "Docker", q: "Arquivo YAML para definir e subir múltiplos contêineres, redes e volumes juntos", a: "docker-compose.yml", extra: "Também aceito como compose.yaml (comando docker compose up -d)." },
+    { id: "f17", plat: "Kubernetes", q: "Arquivo de configuração com clusters, usuários, certificados e contextos do kubectl", a: "~/.kube/config", extra: "Chamado de kubeconfig; troca contexto com kubectl config use-context." },
+    { id: "f18", plat: "Kubernetes", q: "Diretório padrão dos manifestos de Static Pods do Control Plane gerenciados pelo kubelet", a: "/etc/kubernetes/manifests/", extra: "Guarda kube-apiserver, etcd, kube-scheduler e kube-controller-manager." }
+  ];
+
+  let activePlat = "Todos";
+  let onlyWrongFiles = false;
+  const filesList = document.getElementById("filesList");
+
+  function renderFiles() {
+    filesList.innerHTML = "";
+    const filtered = FILES.filter((f) => {
+      if (activePlat !== "Todos" && f.plat !== activePlat) return false;
+      if (onlyWrongFiles && state.fileMarks[f.id] !== "err") return false;
+      return true;
+    });
+    const okCount = FILES.filter((f) => state.fileMarks[f.id] === "ok").length;
+    const errCount = FILES.filter((f) => state.fileMarks[f.id] === "err").length;
+    document.getElementById("filesSummary").textContent =
+      `Mostrando ${filtered.length} de ${FILES.length} itens · Marcados: ✅ ${okCount} · ❌ ${errCount}`;
+
+    if (!filtered.length) {
+      filesList.innerHTML = `<div class="card">Nenhum item nesse filtro. Clique em <strong>Mostrar todos</strong>.</div>`;
+      return;
+    }
+
+    filtered.forEach((f) => {
+      const mark = state.fileMarks[f.id];
+      const div = document.createElement("div");
+      div.className = "file-item" + (mark === "ok" ? " marked-ok" : mark === "err" ? " marked-err" : "");
+      div.innerHTML =
+        `<div><span class="tag">${escHtml(f.plat)}</span><strong>${escHtml(f.q)}</strong></div>` +
+        `<div class="row">` +
+          `<input type="text" id="fin-${f.id}" placeholder="Digite o caminho/arquivo de cabeça..." style="flex:1;min-width:200px;">` +
+          `<button type="button" class="sm primary" id="frev-${f.id}">👁️ Revelar</button>` +
+          `<button type="button" class="sm ok-btn" id="fok-${f.id}">✅ Acertei</button>` +
+          `<button type="button" class="sm err-btn" id="ferr-${f.id}">❌ Errei</button>` +
+        `</div>` +
+        `<div class="answer-reveal" id="fans-${f.id}">` +
+          `<strong>Resposta:</strong> <code class="inline">${escHtml(f.a)}</code><br>` +
+          `<span style="color:var(--muted);">${escHtml(f.extra)}</span>` +
+        `</div>`;
+      filesList.appendChild(div);
+
+      const ansEl = document.getElementById("fans-" + f.id);
+      document.getElementById("frev-" + f.id).addEventListener("click", () => {
+        ansEl.classList.toggle("show");
+      });
+      document.getElementById("fok-" + f.id).addEventListener("click", () => {
+        state.fileMarks[f.id] = "ok";
+        recordResult(true);
+        renderFiles();
+      });
+      document.getElementById("ferr-" + f.id).addEventListener("click", () => {
+        state.fileMarks[f.id] = "err";
+        recordResult(false);
+        renderFiles();
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-plat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-plat]").forEach((b) => b.classList.remove("primary"));
+      btn.classList.add("primary");
+      activePlat = btn.dataset.plat;
+      onlyWrongFiles = false;
+      renderFiles();
+    });
+  });
+  document.getElementById("btnFilesOnlyWrong").addEventListener("click", () => {
+    onlyWrongFiles = true;
+    renderFiles();
+  });
+  document.getElementById("btnFilesShowAll").addEventListener("click", () => {
+    onlyWrongFiles = false;
+    activePlat = "Todos";
+    document.querySelectorAll("[data-plat]").forEach((b) => b.classList.toggle("primary", b.dataset.plat === "Todos"));
+    renderFiles();
+  });
+  renderFiles();
+
+  // ===== ABA 5: SQL DCL =====
+  const SQL_ITEMS = [
+    {
+      id: "s1",
+      q: "Crie um papel (role) chamado programador.",
+      expected: "CREATE ROLE programador;",
+      norm: ["create role programador"],
+      hint: "DDL/DCL de criação de papel: CREATE ROLE <nome>;",
+      exp: "Primeiro cria-se o papel (grupo de permissões) com CREATE ROLE programador;."
+    },
+    {
+      id: "s2",
+      q: "Atribua o papel programador ao usuário pedro (seu exemplo!).",
+      expected: "GRANT programador TO pedro;",
+      norm: ["grant programador to pedro"],
+      hint: "Atribuição de role NÃO usa 'ON tabela' — usa apenas TO.",
+      exp: "GRANT programador TO pedro; concede a pedro todas as permissões associadas ao papel programador."
+    },
+    {
+      id: "s3",
+      q: "Conceda permissão de SELECT e INSERT na tabela projetos para a usuária maria.",
+      expected: "GRANT SELECT, INSERT ON projetos TO maria;",
+      norm: ["grant select, insert on projetos to maria", "grant insert, select on projetos to maria"],
+      hint: "GRANT <priv1>, <priv2> ON <tabela> TO <usuario>;",
+      exp: "Privilégios sobre objeto sempre exigem ON <tabela> e preposição TO."
+    },
+    {
+      id: "s4",
+      q: "Conceda UPDATE na tabela processos para ana, permitindo que ela repasse essa permissão a outros usuários.",
+      expected: "GRANT UPDATE ON processos TO ana WITH GRANT OPTION;",
+      norm: ["grant update on processos to ana with grant option"],
+      hint: "Use a cláusula final que delega o poder de conceder.",
+      exp: "WITH GRANT OPTION permite que ana conceda o mesmo privilégio UPDATE a terceiros."
+    },
+    {
+      id: "s5",
+      q: "Revogue o papel programador do usuário pedro.",
+      expected: "REVOKE programador FROM pedro;",
+      norm: ["revoke programador from pedro"],
+      hint: "Qual é a preposição obrigatória do REVOKE?",
+      exp: "Pegadinha clássica FCC: GRANT usa TO, mas REVOKE usa SEMPRE FROM!"
+    },
+    {
+      id: "s6",
+      q: "Revogue a permissão de DELETE na tabela contratos do usuário estagiario.",
+      expected: "REVOKE DELETE ON contratos FROM estagiario;",
+      norm: ["revoke delete on contratos from estagiario"],
+      hint: "REVOKE <priv> ON <tabela> FROM <usuario>;",
+      exp: "Lembre sempre: REVOKE DELETE ON contratos FROM estagiario;."
+    }
+  ];
+
+  function normalizeSql(s) {
+    return String(s || "")
+      .trim()
+      .toLowerCase()
+      .replace(/;+$/g, "")
+      .replace(/\s*,\s*/g, ", ")
+      .replace(/\s+/g, " ");
+  }
+
+  const sqlList = document.getElementById("sqlList");
+  SQL_ITEMS.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      `<div><span class="tag">DCL ${idx + 1}</span><strong>${escHtml(item.q)}</strong></div>` +
+      `<textarea class="sql-input" id="sqli-${item.id}" placeholder="Escreva o comando SQL completo com ; no final..."></textarea>` +
+      `<div class="row">` +
+        `<button type="button" class="primary" id="sqlc-${item.id}">Conferir SQL</button>` +
+        `<button type="button" id="sqlh-${item.id}">💡 Dica</button>` +
+      `</div>` +
+      `<div class="feedback" id="sqlf-${item.id}"></div>`;
+    sqlList.appendChild(card);
+
+    let counted = false;
+    const fb = document.getElementById("sqlf-" + item.id);
+    document.getElementById("sqlh-" + item.id).addEventListener("click", () => {
+      fb.className = "feedback show info";
+      fb.textContent = "💡 Dica: " + item.hint;
+    });
+    document.getElementById("sqlc-" + item.id).addEventListener("click", () => {
+      const raw = document.getElementById("sqli-" + item.id).value.trim();
+      const norm = normalizeSql(raw);
+      if (!norm) {
+        fb.className = "feedback show info";
+        fb.textContent = "Digite o comando SQL antes de conferir.";
+        return;
+      }
+      const hasSemi = raw.endsWith(";");
+      const ok = item.norm.includes(norm);
+      const warns = [];
+      if (item.expected.startsWith("REVOKE") && /\bto\b/i.test(raw) && !/\bfrom\b/i.test(raw)) {
+        warns.push("Pegadinha: REVOKE usa FROM, não TO!");
+      }
+      if (item.expected.startsWith("GRANT") && /\bfrom\b/i.test(raw) && !/\bto\b/i.test(raw)) {
+        warns.push("Pegadinha: GRANT usa TO, não FROM!");
+      }
+      if (/\bon\b/i.test(item.expected) && !/\bon\b/i.test(raw)) {
+        warns.push("Faltou a cláusula ON <tabela>.");
+      }
+      if (/with grant option/i.test(item.expected) && !/with grant option/i.test(raw)) {
+        warns.push("Faltou WITH GRANT OPTION no final.");
+      }
+      if (!hasSemi) warns.push("Lembre-se de fechar com ponto e vírgula (;) no padrão FCC.");
+
+      if (!counted) { counted = true; recordResult(ok); }
+      fb.className = "feedback show " + (ok ? "ok" : "err");
+      fb.textContent = (ok ? "✅ Sintaxe correta! " : "❌ Revise o comando. ") +
+        (warns.length ? ("\n• " + warns.join("\n• ")) : "") +
+        "\n\nGabarito: " + item.expected + "\n" + item.exp;
+    });
+  });
+
+  updateStats();
+})();
+</script>
+</body>
+</html>
