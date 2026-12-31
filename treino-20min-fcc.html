@@ -338,6 +338,103 @@
     color: var(--muted);
     margin-top: 6px;
   }
+
+  /* PRIMM Completo (Abas 6, 7 e 8) */
+  .primm-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 6px 0 4px;
+  }
+  .primm-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .primm-pill.done {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+  .trace-box {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    display: none;
+  }
+  .trace-box.show { display: block; }
+  .modify-box {
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: var(--warn-soft);
+    border: 1px dashed var(--warn);
+    display: none;
+  }
+  .modify-box.show { display: block; }
+  .live-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .live-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .live-link {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .live-link.matched {
+    background: var(--ok-soft);
+    border: 2px solid var(--ok);
+    color: var(--ok);
+    font-weight: 800;
+  }
+  .live-sel-demo::selection {
+    background: #fde047;
+    color: #0f172a;
+  }
+  .mini-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 12.5px;
+  }
+  .mini-tbl th, .mini-tbl td {
+    border: 1px solid var(--border);
+    padding: 5px 8px;
+    text-align: center;
+    background: var(--card);
+  }
+  .mini-tbl th {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .opts-hidden { display: none; }
 </style>
 </head>
 <body>
@@ -375,6 +472,11 @@
   <button type="button" class="tab-btn" data-tab="req">3. Requisitos RF × RNF (12)</button>
   <button type="button" class="tab-btn" data-tab="files">4. Arquivos (18)</button>
   <button type="button" class="tab-btn" data-tab="sql">5. SQL DCL GRANT (6)</button>
+  <button type="button" class="tab-btn" data-tab="java">6. Java Essencial FCC (8)</button>
+  <button type="button" class="tab-btn" data-tab="py">7. Python Essencial FCC (8)</button>
+  <button type="button" class="tab-btn" data-tab="html">8. HTML5 &amp; Seletores FCC (8)</button>
+  <button type="button" class="tab-btn" data-tab="jsonxml">9. JSON &amp; XML / XSD (6)</button>
+  <button type="button" class="tab-btn" data-tab="infra">10. Infra, Shell, AD &amp; K8s (8)</button>
 </nav>
 
 <main>
@@ -480,6 +582,68 @@
     <div id="sqlList"></div>
   </section>
 
+  <!-- ABA 6: JAVA ESSENCIAL FCC -->
+  <section class="panel" id="panel-java">
+    <div class="tip">
+      <strong>PRIMM completo adaptado (Predict → Mesa de Teste → Investigate → Modify) · Edital 1.3:</strong>
+      <strong>Tipos inteiros</strong> (<code class="inline">byte</code>, <code class="inline">short</code>, <code class="inline">int</code>, <code class="inline">long</code>) ·
+      <strong>Curto-circuito</strong> (<code class="inline">&amp;&amp;</code> / <code class="inline">||</code>) ·
+      <strong>Arrays base 0 / <code class="inline">String[][]</code> / <code class="inline">for-each</code></strong> ·
+      <strong>POO</strong> (<code class="inline">private</code>/<code class="inline">get</code>/<code class="inline">set</code>/<code class="inline">this</code>/<code class="inline">static</code>/<code class="inline">extends</code>/<code class="inline">super</code>/<code class="inline">@Override</code>/<code class="inline">instanceof</code>) ·
+      <strong>Exceções</strong> (<code class="inline">try/catch/finally</code>, <code class="inline">ClassNotFoundException</code>, <code class="inline">SQLException</code>) + <code class="inline">DriverManager.getConnection</code>.
+    </div>
+    <div id="javaList"></div>
+  </section>
+
+  <!-- ABA 7: PYTHON ESSENCIAL FCC -->
+  <section class="panel" id="panel-py">
+    <div class="tip">
+      <strong>PRIMM completo adaptado (Predict → Mesa de Teste → Investigate → Modify) · Edital 1.6 / 1.2 / 1.15 / 2.10:</strong>
+      <strong>Sintaxe</strong> (<code class="inline">def</code>, indentação, ternário <code class="inline">A if cond else B</code>, <code class="inline">/</code> float × <code class="inline">//</code> inteira) ·
+      <strong>Estruturas</strong> (<code class="inline">set</code> O(1), <code class="inline">dict.get()</code>, slicing <code class="inline">[ini:fim]</code> exclui <code class="inline">fim</code>, <code class="inline">tuple</code> imutável) ·
+      <strong>Exceções &amp; Arquivos</strong> (<code class="inline">try/except/else/finally</code>, <code class="inline">with open</code>, <code class="inline">json.loads</code> × <code class="inline">json.load</code>) ·
+      <strong>Back-end / Dados</strong> (<code class="inline">@property</code>, FastAPI/Pydantic, <code class="inline">pyproject.toml</code>, Pandas <code class="inline">groupby().mean()</code> / <code class="inline">fillna()</code> / Boxplot).
+    </div>
+    <div id="pyList"></div>
+  </section>
+
+  <!-- ABA 8: HTML5 & SELETORES FCC -->
+  <section class="panel" id="panel-html">
+    <div class="tip">
+      <strong>PRIMM real no navegador (Predict → Run ao vivo → Investigate → Modify) · Edital 1.12:</strong>
+      <strong>Semântica</strong> (<code class="inline">&lt;!DOCTYPE html&gt;</code>, <code class="inline">&lt;header&gt;</code>, <code class="inline">&lt;nav&gt;</code>, <code class="inline">&lt;main&gt;</code>, <code class="inline">&lt;section&gt;</code>, <code class="inline">&lt;article&gt;</code>, <code class="inline">&lt;aside&gt;</code>, <code class="inline">&lt;footer&gt;</code>) ·
+      <strong>Responsividade &amp; Mídia</strong> (<code class="inline">meta viewport</code>, <code class="inline">&lt;video&gt;</code> + <code class="inline">&lt;track&gt;</code>, WCAG <strong>POUR</strong>) ·
+      <strong>Tags &amp; Forms</strong> (<code class="inline">&lt;pre&gt;</code>, <code class="inline">&lt;wbr&gt;</code>, <code class="inline">usemap="#"</code>, <code class="inline">readonly</code> × <code class="inline">disabled</code>, <code class="inline">colspan</code> × <code class="inline">rowspan</code>) ·
+      <strong>Storage, Scripts &amp; Seletores</strong> (<code class="inline">localStorage</code>/<code class="inline">sessionStorage</code>/Cookies, <code class="inline">defer</code> × <code class="inline">async</code>, <code class="inline">[attr]:not(.cls)</code>, <code class="inline">::selection</code>).
+    </div>
+    <div id="htmlList"></div>
+  </section>
+
+  <!-- ABA 9: JSON & XML / XSD -->
+  <section class="panel" id="panel-jsonxml">
+    <div class="tip">
+      <strong>PRIMM real no navegador (<code class="inline">JSON.parse</code> + <code class="inline">DOMParser</code>) · Edital 1.9:</strong>
+      <strong>JSON</strong> (6 tipos: <code class="inline">string</code>, <code class="inline">number</code>, <code class="inline">object</code>, <code class="inline">array</code>, <code class="inline">boolean</code>, <code class="inline">null</code> · aspas duplas · sem comentário/vírgula final) ·
+      <strong>XML</strong> (bem formado × válido via XSD/DTD · <code class="inline">xmlns</code> · <code class="inline">XPath</code> · semiestruturado) ·
+      <strong>XSD</strong> (<code class="inline">&lt;xs:pattern&gt;</code>, <code class="inline">&lt;xs:enumeration&gt;</code>, <code class="inline">&lt;xs:length&gt;</code>, <code class="inline">use="required"</code>, <code class="inline">&lt;xs:element&gt;</code>) ·
+      <strong>DTD</strong> (<code class="inline">&lt;!ATTLIST elem attr CDATA #REQUIRED&gt;</code>, <code class="inline">&lt;!ELEMENT&gt;</code>, <code class="inline">&lt;!DOCTYPE raiz SYSTEM "arq.dtd"&gt;</code>).
+    </div>
+    <div id="jsonXmlList"></div>
+  </section>
+
+  <!-- ABA 10: INFRA, SHELL, AD & K8S -->
+  <section class="panel" id="panel-infra">
+    <div class="tip">
+      <strong>PRIMM completo adaptado (Predict → Mesa → Investigate → Modify) · Edital 3.1 / 3.2 / 3.3 / 3.4 / 3.8 / 7.7 / 7.8:</strong>
+      <strong>3.1</strong> MMU, memória virtual, paginação, Round-Robin, NTFS × Share ·
+      <strong>3.2</strong> <code class="inline">.bashrc</code>, <code class="inline">chmod</code>, <code class="inline">top</code>, <code class="inline">apropos</code>, <code class="inline">cp -p</code>, <code class="inline">Ctrl+P</code>, PowerShell objetos ·
+      <strong>3.3</strong> <code class="inline">ntds.dit</code>, LSDOU, Grupo Global, <code class="inline">ldap.conf</code> ·
+      <strong>3.8</strong> Stateful, NGFW, WAF, IPS, IPsec, SSL Offloading, Proxy transparente ·
+      <strong>3.4/7.7/7.8</strong> Hypervisor Tipo 1, <code class="inline">docker run -d -p</code>, rede <code class="inline">bridge</code> customizada, <code class="inline">PostStart</code>/<code class="inline">PreStop</code>, <code class="inline">Deployment → ReplicaSet</code> e <code class="inline">etcd</code>.
+    </div>
+    <div id="infraList"></div>
+  </section>
+
   <div class="card" style="margin-top:18px;padding:12px 16px;">
     <div class="row" style="margin-top:0;justify-content:space-between;">
       <span class="history-line" id="historyText" style="margin:0;">Histórico de treinos salvo neste navegador.</span>
@@ -514,10 +678,23 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
+  try {
+    const _qt = new URLSearchParams(window.location.search).get("theme");
+    if (_qt === "dark" || _qt === "light") state.theme = _qt;
+  } catch (e) {}
+
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light");
   }
   applyTheme();
+
+  window.addEventListener("message", (ev) => {
+    if (ev && ev.data && ev.data.type === "tcego-theme" && (ev.data.theme === "dark" || ev.data.theme === "light")) {
+      state.theme = ev.data.theme;
+      applyTheme();
+      saveState();
+    }
+  });
 
   function updateStats() {
     const total = state.ok + state.err;
@@ -1175,6 +1352,1380 @@ console.log(total);`,
         "\n\nGabarito: " + item.expected + "\n" + item.exp;
     });
   });
+
+  // ===== MOTOR REUTILIZAVEL PRIMM (Abas 6, 7 e 8) =====
+  function normFree(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function renderPrimmSection(items, containerId) {
+    const host = document.getElementById(containerId);
+    if (!host) return;
+    host.innerHTML = "";
+
+    items.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      let html =
+        `<div><span class="tag">${escHtml(item.tag)}</span><strong>${escHtml(item.title)}</strong></div>` +
+        `<div class="primm-steps">` +
+          `<span class="primm-pill" id="pp-p-${item.id}">P · Predict</span>` +
+          `<span class="primm-pill" id="pp-r-${item.id}">R · Run / Mesa</span>` +
+          `<span class="primm-pill" id="pp-i-${item.id}">I · Investigate</span>` +
+          `<span class="primm-pill" id="pp-m-${item.id}">M · Modify</span>` +
+        `</div>` +
+        `<pre class="code">${escHtml(item.code)}</pre>` +
+        `<div style="font-size:13.5px;margin-top:6px;">${escHtml(item.ask)}</div>`;
+
+      if (item.liveHtml) {
+        html += `<div class="live-box" id="live-${item.id}">${item.liveHtml}</div>`;
+      }
+
+      if (item.type === "input") {
+        html +=
+          `<div class="row">` +
+            `<input type="text" id="pin-${item.id}" placeholder="${escHtml(item.placeholder || "Digite sua previsão...")}" style="flex:1;min-width:220px;max-width:360px;">` +
+            `<button type="button" class="primary" id="pchk-${item.id}">▶ Rodar e Conferir</button>` +
+          `</div>`;
+      } else {
+        html +=
+          `<div class="row">` +
+            `<input type="text" id="pfp-${item.id}" placeholder="Predict: tente responder de cabeça antes de ver as opções..." style="flex:1;min-width:220px;">` +
+            `<button type="button" class="primary" id="pfpchk-${item.id}">▶ Conferir de cabeça</button>` +
+            `<button type="button" id="pshow-${item.id}">👁️ Mostrar opções A–D (se travar)</button>` +
+          `</div>` +
+          `<div id="popts-${item.id}" class="opts-hidden" style="flex-direction:column;gap:8px;margin-top:8px;">` +
+            item.options.map((opt, idx) =>
+              `<button type="button" id="popt-${item.id}-${idx}" style="text-align:left;font-family:ui-monospace,Consolas,monospace;">` +
+              `${String.fromCharCode(65 + idx)}) ${escHtml(opt)}</button>`
+            ).join("") +
+          `</div>`;
+      }
+
+      html +=
+        `<div class="feedback" id="pfb-${item.id}"></div>` +
+        `<div class="trace-box" id="ptr-${item.id}"></div>` +
+        `<div class="row" style="margin-top:10px;">` +
+          `<button type="button" class="sm" id="pmodbtn-${item.id}">🧪 Testar Micro-variação (Modify)</button>` +
+        `</div>` +
+        `<div class="modify-box" id="pmod-${item.id}">` +
+          `<div style="font-size:13px;font-weight:700;margin-bottom:4px;">🧪 Micro-variação: ${escHtml(item.modify.prompt)}</div>` +
+          `<pre class="code">${escHtml(item.modify.code)}</pre>` +
+          `<div class="row">` +
+            `<input type="text" id="pmin-${item.id}" placeholder="${escHtml(item.modify.placeholder || "Nova previsão...")}" style="flex:1;min-width:210px;max-width:340px;">` +
+            `<button type="button" class="primary sm" id="pmrun-${item.id}">▶ Rodar Micro-variação</button>` +
+          `</div>` +
+          `<div class="feedback" id="pmfb-${item.id}"></div>` +
+        `</div>`;
+
+      card.innerHTML = html;
+      host.appendChild(card);
+
+      let counted = false;
+      const fb = document.getElementById("pfb-" + item.id);
+      const tr = document.getElementById("ptr-" + item.id);
+      const pillP = document.getElementById("pp-p-" + item.id);
+      const pillR = document.getElementById("pp-r-" + item.id);
+      const pillI = document.getElementById("pp-i-" + item.id);
+      const pillM = document.getElementById("pp-m-" + item.id);
+
+      function showTraceAndExplain(ok, headline, liveResultText) {
+        pillP.classList.add("done");
+        pillR.classList.add("done");
+        pillI.classList.add("done");
+        fb.className = "feedback show " + (ok ? "ok" : "err");
+        fb.textContent = headline + (liveResultText ? ("\n" + liveResultText) : "") + "\n\n" + item.exp;
+        if (item.trace) {
+          tr.textContent = "📋 Mesa de Teste / Rastreio (Run):\n" + item.trace;
+          tr.classList.add("show");
+        }
+      }
+
+      if (typeof item.onMount === "function") {
+        item.onMount(card);
+      }
+
+      if (item.type === "input") {
+        document.getElementById("pchk-" + item.id).addEventListener("click", () => {
+          const raw = document.getElementById("pin-" + item.id).value;
+          if (!raw.trim()) {
+            fb.className = "feedback show info";
+            fb.textContent = "⚠️ Etapa Predict: digite sua previsão antes de rodar!";
+            return;
+          }
+          const ok = item.normalize(raw) === item.normalize(item.expected);
+          if (!counted) { counted = true; recordResult(ok); }
+          let liveTxt = "";
+          if (typeof item.onRun === "function") liveTxt = item.onRun(card, raw.trim()) || "";
+          showTraceAndExplain(
+            ok,
+            (ok ? "✅ Acertou! " : "❌ Não bateu (você previu: " + raw.trim() + "). ") + "Esperado: " + item.expected,
+            liveTxt
+          );
+        });
+      } else {
+        const optsWrap = document.getElementById("popts-" + item.id);
+        document.getElementById("pshow-" + item.id).addEventListener("click", () => {
+          optsWrap.classList.toggle("opts-hidden");
+          optsWrap.style.display = optsWrap.classList.contains("opts-hidden") ? "none" : "flex";
+        });
+        document.getElementById("pfpchk-" + item.id).addEventListener("click", () => {
+          const raw = document.getElementById("pfp-" + item.id).value;
+          if (!raw.trim()) {
+            fb.className = "feedback show info";
+            fb.textContent = "⚠️ Tente escrever sua resposta de cabeça (ou clique em 'Mostrar opções A–D').";
+            return;
+          }
+          const nUser = normFree(raw);
+          const kws = item.keywords || [];
+          const ok = kws.length > 0 && kws.every((k) => nUser.includes(normFree(k)));
+          if (!counted) { counted = true; recordResult(ok); }
+          let liveTxt = "";
+          if (typeof item.onRun === "function") liveTxt = item.onRun(card, raw.trim()) || "";
+          const letter = String.fromCharCode(65 + item.ansIndex);
+          showTraceAndExplain(
+            ok,
+            (ok ? "✅ Boa memória (Predict de cabeça)! " : "❌ Faltou algum termo-chave (você escreveu: " + raw.trim() + "). ") +
+              "Gabarito: " + letter + ") " + item.options[item.ansIndex],
+            liveTxt
+          );
+        });
+        item.options.forEach((_, idx) => {
+          document.getElementById("popt-" + item.id + "-" + idx).addEventListener("click", () => {
+            const ok = idx === item.ansIndex;
+            if (!counted) { counted = true; recordResult(ok); }
+            let liveTxt = "";
+            if (typeof item.onRun === "function") liveTxt = item.onRun(card, item.options[idx]) || "";
+            const letter = String.fromCharCode(65 + item.ansIndex);
+            showTraceAndExplain(
+              ok,
+              (ok ? "✅ Correto! " : "❌ Errado. ") + "Gabarito: " + letter + ") " + item.options[item.ansIndex],
+              liveTxt
+            );
+          });
+        });
+      }
+
+      // Etapa Modify (Micro-variação)
+      const modBox = document.getElementById("pmod-" + item.id);
+      const modFb = document.getElementById("pmfb-" + item.id);
+      document.getElementById("pmodbtn-" + item.id).addEventListener("click", () => {
+        modBox.classList.toggle("show");
+      });
+      document.getElementById("pmrun-" + item.id).addEventListener("click", () => {
+        const raw = document.getElementById("pmin-" + item.id).value;
+        if (!raw.trim()) {
+          modFb.className = "feedback show info";
+          modFb.textContent = "Digite sua nova previsão antes de rodar a micro-variação!";
+          return;
+        }
+        let ok = false;
+        let extra = "";
+        if (typeof item.modify.validate === "function") {
+          const res = item.modify.validate(raw);
+          ok = Boolean(res && res.ok);
+          extra = (res && res.msg) ? String(res.msg) : "";
+        } else {
+          ok = item.modify.normalize(raw) === item.modify.normalize(item.modify.expected);
+          if (typeof item.modify.onRun === "function") extra = item.modify.onRun(card, raw.trim()) || "";
+        }
+        pillM.classList.add("done");
+        modFb.className = "feedback show " + (ok ? "ok" : "err");
+        modFb.textContent =
+          (ok ? "✅ Modify acertado! " : "❌ Revise (você informou: " + raw.trim() + "). ") +
+          "Esperado: " + item.modify.expected +
+          (extra ? ("\n" + extra) : "") +
+          "\n" + item.modify.exp;
+      });
+    });
+  }
+
+  // ===== ABA 6: JAVA ESSENCIAL FCC (8) — PRIMM =====
+  const JAVA_ITEMS = [
+    {
+      id: "j1",
+      type: "choice",
+      tag: "Tipos Primitivos · gran_q2576000",
+      title: "Desafio 1 — Quais são os 4 tipos primitivos inteiros?",
+      code: "idade = 50;",
+      ask: "Sendo 50 um valor inteiro, quais os 4 tipos primitivos inteiros válidos em Java?",
+      keywords: ["byte", "short", "int", "long"],
+      options: [
+        "byte, short, int ou long",
+        "int, long, float ou double",
+        "byte, int, char ou String",
+        "short, int, boolean ou long"
+      ],
+      ansIndex: 0,
+      trace: "byte  = 8 bits  (-128 a 127) -> cabe 50\nshort = 16 bits -> cabe 50\nint   = 32 bits -> cabe 50\nlong  = 64 bits -> cabe 50",
+      exp: "Em Java existem exatamente 4 tipos primitivos inteiros com sinal: byte, short, int e long. float/double são ponto flutuante, char é caractere, boolean é lógico e String é classe.",
+      modify: {
+        prompt: "E se fosse 'inteiros = 200;'? Qual dos 4 tipos NÃO caberia mais sem overflow?",
+        code: "byte b = 200; // ERRO de compilação!",
+        expected: "byte",
+        normalize: normFree,
+        placeholder: "Ex.: byte",
+        exp: "byte vai de -128 até 127; 200 estoura esse limite! short, int e long aceitam 200 normalmente."
+      }
+    },
+    {
+      id: "j2",
+      type: "input",
+      tag: "Precedência & Curto-Circuito · gran_q2651274",
+      title: "Desafio 2 — Avaliação lógica sem dividir por zero",
+      code:
+`int a = 0, b = 1, c = 2, d = 4;
+boolean x = (a * c + 2 != d) && !(d / c >= c);
+boolean y = !x || false;
+boolean z = y && !x || d / a != b;
+System.out.println(x + "," + y + "," + z);`,
+      ask: "Digite a saída exata (ex.: true,false,true):",
+      expected: "false,true,true",
+      normalize: (s) => s.trim().toLowerCase().replace(/\s*,\s*/g, ",").replace(/\s+/g, ""),
+      placeholder: "Ex.: true,false,true",
+      trace: "a=0, b=1, c=2, d=4\nx: (0*2+2 != 4) && !(4/2 >= 2) -> true && false -> false\ny: !false || false -> true\nz: (true && true) || [CURTO-CIRCUITO: d/a NEM roda!] -> true",
+      exp: "Como o lado esquerdo do '||' já resultou em true, o Java aplica curto-circuito e NÃO avalia 'd / a' (evitando ArithmeticException). Saída: false,true,true.",
+      modify: {
+        prompt: "E se trocarmos '||' por '&&' antes de d / a != b? O que acontece ao rodar?",
+        code: "boolean z = y && !x && d / a != b;",
+        expected: "arithmeticexception",
+        normalize: (s) => normFree(s).replace(/[^a-z]/g, ""),
+        placeholder: "Ex.: ArithmeticException",
+        exp: "Com '&&', como o lado esquerdo é true, o Java é OBRIGADO a avaliar o lado direito (4 / 0) e lança ArithmeticException: / by zero!"
+      }
+    },
+    {
+      id: "j3",
+      type: "input",
+      tag: "Matriz 2D & Índice Base 0 · gran_q912346 / gran_q1155133",
+      title: "Desafio 3 — Leitura de String[][] por índice",
+      code:
+`String[][] nomes = { {"Pedro", "Marta"}, {"Carlos", "Marcos"} };
+System.out.println(nomes[1][0] + "-" + nomes[0][1]);`,
+      ask: "Digite a saída exata:",
+      expected: "Carlos-Marta",
+      normalize: (s) => s.trim(),
+      placeholder: "Ex.: Pedro-Marcos",
+      trace: "linha 0: [0]='Pedro',  [1]='Marta'\nlinha 1: [0]='Carlos', [1]='Marcos'\nnomes[1][0] = 'Carlos' | nomes[0][1] = 'Marta'",
+      exp: "Índices em Java começam em 0. A 2ª posição de um vetor n é n[1], e em matriz 2D o 1º índice é a linha e o 2º é a coluna.",
+      modify: {
+        prompt: "Agora troque os índices para nomes[0][0] + '-' + nomes[1][1]:",
+        code: "System.out.println(nomes[0][0] + \"-\" + nomes[1][1]);",
+        expected: "Pedro-Marcos",
+        normalize: (s) => s.trim(),
+        placeholder: "Ex.: Carlos-Marta",
+        exp: "nomes[0][0] = 'Pedro' e nomes[1][1] = 'Marcos' → saída: Pedro-Marcos."
+      }
+    },
+    {
+      id: "j4",
+      type: "input",
+      tag: "for-each & break · gran_q2651273 / gran_q1155138",
+      title: "Desafio 4 — Percorrendo array com for-each",
+      code:
+`int[] v = {5, 3, 1, 8, 6};
+int soma = 0;
+for (int n : v) {
+  if (n == 8) break;
+  soma += n;
+}
+System.out.println(soma);`,
+      ask: "Qual valor será impresso?",
+      expected: "9",
+      normalize: (s) => s.trim(),
+      placeholder: "Ex.: 17",
+      trace: "n=5 -> soma=5\nn=3 -> soma=8\nn=1 -> soma=9\nn=8 -> break! (encerra o laço; 6 nem é lido)",
+      exp: "O break encerra o laço inteiro ao encontrar 8. Soma final: 5 + 3 + 1 = 9.",
+      modify: {
+        prompt: "E se trocarmos 'break' por 'continue'?",
+        code: "if (n == 8) continue;\nsoma += n;",
+        expected: "15",
+        normalize: (s) => s.trim(),
+        placeholder: "Ex.: 23",
+        exp: "continue pula apenas a iteração atual (8) e segue para o 6: 5 + 3 + 1 + 6 = 15!"
+      }
+    },
+    {
+      id: "j5",
+      type: "choice",
+      tag: "POO: static & Assinatura · gran_q1155143 / gran_q1155147",
+      title: "Desafio 5 — Declaração de método chamado pela classe",
+      code:
+`double[] dados;
+double[] d = {1, 20, 7, 8};
+dados = Aluno.cadastraDados(d);`,
+      ask: "Dentro de main, qual deve ser a assinatura de cadastraDados na classe Aluno?",
+      keywords: ["static", "double[]"],
+      options: [
+        "public static double[] cadastraDados(double[] d)",
+        "public double[] cadastraDados(double[] d)",
+        "public static void cadastraDados(double[] d)",
+        "private static double cadastraDados(double d)"
+      ],
+      ansIndex: 0,
+      trace: "Chamada 'Aluno.metodo(d)' -> exige static (sem new Aluno())\nAtribuição 'dados = ...' -> exige retorno double[]\nArgumento d -> parâmetro double[] d",
+      exp: "Chamar direto pela classe exige static; atribuir a double[] dados exige retorno double[]. Já métodos de instância (ex.: c.setNome) exigem new Colaborador().",
+      modify: {
+        prompt: "Se a chamada fosse 'new Aluno().cadastraDados(d);', qual palavra-chave deixaria de ser obrigatória?",
+        code: "Aluno a = new Aluno();\ndados = a.cadastraDados(d);",
+        expected: "static",
+        normalize: normFree,
+        placeholder: "Ex.: static",
+        exp: "Com instância (new Aluno()), o método pode ser de instância — 'static' deixa de ser obrigatório!"
+      }
+    },
+    {
+      id: "j6",
+      type: "input",
+      tag: "Herança & Polimorfismo · gran_q912337 / fcc_012",
+      title: "Desafio 6 — Sobrescrita (@Override) e ligação dinâmica",
+      code:
+`class A { String f() { return "A"; } }
+class B extends A { @Override String f() { return "B"; } }
+A obj = new B();
+System.out.println(obj.f());`,
+      ask: "O que será impresso?",
+      expected: "B",
+      normalize: (s) => s.trim(),
+      placeholder: "Ex.: A",
+      trace: "Tipo da variável (referência): A\nTipo real do objeto na heap: B (new B())\nLigação dinâmica -> chama B.f() -> 'B'",
+      exp: "No polimorfismo Java, a escolha do método sobrescrito (@Override) depende do objeto REAL na memória (new B()), não do tipo da referência (A).",
+      modify: {
+        prompt: "Se instanciarmos 'A obj = new A();', qual será a saída?",
+        code: "A obj = new A();\nSystem.out.println(obj.f());",
+        expected: "A",
+        normalize: (s) => s.trim(),
+        placeholder: "Ex.: B",
+        exp: "Agora tanto a referência quanto o objeto real são da classe A → executa A.f() e imprime 'A'."
+      }
+    },
+    {
+      id: "j7",
+      type: "choice",
+      tag: "Encapsulamento, Interface & Downcast · gran_q3080060 / gran_q1700743",
+      title: "Desafio 7 — Checagem segura antes do downcast",
+      code:
+`static void exibirUnidade(Documento doc) {
+  // <-- checagem segura aqui
+    ProcessoTCE p = (ProcessoTCE) doc;
+    System.out.println(p.getUnidade());
+  }
+}`,
+      ask: "Qual instrução evita ClassCastException ao converter Documento em ProcessoTCE?",
+      keywords: ["instanceof"],
+      options: [
+        "if (doc instanceof ProcessoTCE)",
+        "if (typeof doc == ProcessoTCE)",
+        "if (doc implements ProcessoTCE)",
+        "if (doc.equals(ProcessoTCE))"
+      ],
+      ansIndex: 0,
+      trace: "doc aponta para Documento genérico -> cast direto arrisca ClassCastException\n'doc instanceof ProcessoTCE' verifica o tipo real em runtime antes do cast!",
+      exp: "Use instanceof antes de downcast. Lembre: encapsulamento usa private + get/set + this; herança de classe usa extends; interface usa implements (métodos não podem ser private/protected para implementação externa).",
+      modify: {
+        prompt: "Qual exceção é lançada se fizermos o cast (ProcessoTCE) doc SEM instanceof quando doc for outro subtipo?",
+        code: "ProcessoTCE p = (ProcessoTCE) doc; // sem if!",
+        expected: "classcastexception",
+        normalize: (s) => normFree(s).replace(/[^a-z]/g, ""),
+        placeholder: "Ex.: ClassCastException",
+        exp: "Cast inválido em tempo de execução lança ClassCastException."
+      }
+    },
+    {
+      id: "j8",
+      type: "choice",
+      tag: "Exceções & JDBC Básico · gran_q2651297 / gran_q848507 / gran_q953207",
+      title: "Desafio 8 — Driver ausente × Erro de URL/banco no JDBC",
+      code:
+`Class.forName("org.postgresql.Driver");
+Connection conn = DriverManager.getConnection("jdbc:postgresql://127.0.0.1:5432/errado", "u", "s");`,
+      ask: "Quais exceções ocorrem se faltar o driver e se a URL/banco estiver errada, respectivamente?",
+      keywords: ["classnotfoundexception", "sqlexception"],
+      options: [
+        "ClassNotFoundException e SQLException",
+        "SQLException e NullPointerException",
+        "IOException e ClassCastException",
+        "NumberFormatException e SQLException"
+      ],
+      ansIndex: 0,
+      trace: "Linha 1: Class.forName(...) -> classe ausente -> ClassNotFoundException\nLinha 2: DriverManager.getConnection(...) -> erro BD -> SQLException\nfinally: executa sempre (salvo System.exit)",
+      exp: "Faltou JAR/classe do driver → ClassNotFoundException. Banco inexistente, porta errada ou credencial inválida → SQLException.",
+      modify: {
+        prompt: "Em try/catch/finally, qual bloco executa MESMO quando ocorre return dentro do try?",
+        code: "try { return 1; } catch (Exception e) { return 2; } finally { /* roda? */ }",
+        expected: "finally",
+        normalize: normFree,
+        placeholder: "Ex.: finally",
+        exp: "finally sempre executa para limpeza/fechamento de recursos (só não roda em System.exit ou queda brusca da JVM)."
+      }
+    }
+  ];
+
+  // ===== ABA 7: PYTHON ESSENCIAL FCC (8) — PRIMM =====
+  const PY_ITEMS = [
+    {
+      id: "p1",
+      type: "input",
+      tag: "def & lambda · gran_q2651278",
+      title: "Desafio 1 — Função retornando lambda (closure)",
+      code:
+`def calcula(n):
+    return lambda a: a * n
+
+x = calcula(4)
+print(x(11))`,
+      ask: "Qual valor será impresso?",
+      expected: "44",
+      normalize: (s) => s.trim(),
+      placeholder: "Ex.: 15",
+      trace: "calcula(4) cria closure com n=4 -> x = lambda a: a * 4\nx(11) -> 11 * 4 = 44",
+      exp: "lambda cria uma função anônima de 1 expressão; a função externa retém n=4 no escopo (closure). Funções usam def, ':' e indentação.",
+      modify: {
+        prompt: "Agora troque para x = calcula(3) e print(x(7)):",
+        code: "x = calcula(3)\nprint(x(7))",
+        expected: "21",
+        normalize: (s) => s.trim(),
+        placeholder: "Ex.: 10",
+        exp: "3 * 7 = 21."
+      }
+    },
+    {
+      id: "p2",
+      type: "input",
+      tag: "Slicing, Índice -1 & / vs // · Docs Python 3",
+      title: "Desafio 2 — Fatiamento e divisão em Python 3",
+      code:
+`nums = [10, 20, 30, 40, 50]
+parte = nums[1:3]
+print(f"{len(parte)}|{nums[-1]}|{5 // 2}|{4 / 2}")`,
+      ask: "Digite a saída exata (atenção ao 4 / 2!):",
+      expected: "2|50|2|2.0",
+      normalize: (s) => s.trim().replace(/\s+/g, ""),
+      placeholder: "Ex.: 3|50|2.5|2",
+      trace: "nums[1:3] -> [20, 30] (len = 2, exclui índice 3!)\nnums[-1]  -> 50 (último)\n5 // 2    -> 2 (inteira)\n4 / 2     -> 2.0 (sempre float no Python 3!)",
+      exp: "Em Python 3, barra simples '/' SEMPRE retorna float (2.0); '//' faz divisão inteira; slicing exclui o fim.",
+      modify: {
+        prompt: 'E se fizermos print(f"{len(nums[-2:])}|{4 // 2}")?',
+        code: "print(f\"{len(nums[-2:])}|{4 // 2}\")",
+        expected: "2|2",
+        normalize: (s) => s.trim().replace(/\s+/g, ""),
+        placeholder: "Ex.: 2|2.0",
+        exp: "nums[-2:] pega os 2 últimos ([40, 50], len=2) e 4 // 2 (divisão inteira) devolve int 2 (sem .0!). Saída: 2|2."
+      }
+    },
+    {
+      id: "p3",
+      type: "choice",
+      tag: "Ternário & Operador in · fcc_sup_q3656567",
+      title: "Desafio 3 — Expressão condicional (ternário) Python",
+      code: '# Se nome estiver em ("Alice", "Clara"), exibe "Bem-vinda"; senão, "Olá"',
+      ask: "Escreva/escolha a sintaxe válida e idiomática do Python 3:",
+      keywords: ["if", "in", "else"],
+      options: [
+        'print("Bem-vinda" if nome in ("Alice", "Clara") else "Olá")',
+        'print(nome in ("Alice", "Clara") ? "Bem-vinda" : "Olá")',
+        'print(if nome in ("Alice", "Clara"): "Bem-vinda" else "Olá")',
+        'print("Bem-vinda" when nome has ("Alice", "Clara") else "Olá")'
+      ],
+      ansIndex: 0,
+      trace: "Regra Python: <valor_true> if <condicao> else <valor_false>\nOperador 'in' checa pertencimento na tupla ('Alice', 'Clara')",
+      exp: "Python NÃO aceita '? :'. A ordem do ternário é sempre: valor_v if cond else valor_f.",
+      modify: {
+        prompt: "Se nome = 'Bruno', o que será impresso?",
+        code: 'nome = "Bruno"\nprint("Bem-vinda" if nome in ("Alice", "Clara") else "Olá")',
+        expected: "ola",
+        normalize: normFree,
+        placeholder: "Ex.: Bem-vinda",
+        exp: "'Bruno' não está na tupla → retorna o ramo else: 'Olá'."
+      }
+    },
+    {
+      id: "p4",
+      type: "input",
+      tag: "dict.get() Acumulador · fcc_sup_q4406050",
+      title: "Desafio 4 — Totalizando por chave com filtro",
+      code:
+`regs = [
+    {"cnpj": "A", "v": 100, "ok": True},
+    {"cnpj": "B", "v": 50,  "ok": False},
+    {"cnpj": "A", "v": 250, "ok": True}
+]
+tot = {}
+for r in regs:
+    if r["ok"]:
+        tot[r["cnpj"]] = tot.get(r["cnpj"], 0) + r["v"]
+print(tot["A"])`,
+      ask: "Qual valor será impresso?",
+      expected: "350",
+      normalize: (s) => s.trim(),
+      placeholder: "Ex.: 400",
+      trace: "r1: ok=True  -> tot['A'] = 0 + 100 = 100\nr2: ok=False -> ignorado\nr3: ok=True  -> tot['A'] = 100 + 250 = 350",
+      exp: "tot.get(chave, 0) evita KeyError quando a chave ainda não existe no dicionário.",
+      modify: {
+        prompt: "Se removermos o 'if r[\"ok\"]:', qual será o valor de tot['B']?",
+        code: 'for r in regs:\n    tot[r["cnpj"]] = tot.get(r["cnpj"], 0) + r["v"]\nprint(tot["B"])',
+        expected: "50",
+        normalize: (s) => s.trim(),
+        placeholder: "Ex.: 0",
+        exp: "Sem o filtro, 'B' entra no dicionário e soma 0 + 50 = 50."
+      }
+    },
+    {
+      id: "p5",
+      type: "choice",
+      tag: "Estruturas Nativas · fcc_sup_q3559648",
+      title: "Desafio 5 — Estrutura ideal para detectar duplicatas",
+      code: "# Milhares de elementos; ordem NÃO importa; busca rápida de existência",
+      ask: "Qual estrutura nativa do Python testa duplicatas/pertencimento em tempo médio O(1)?",
+      keywords: ["set"],
+      options: [
+        "set (conjunto)",
+        "list (lista)",
+        "tuple (tupla)",
+        "str (string)"
+      ],
+      ansIndex: 0,
+      trace: "list/tuple -> busca linear O(n)\nset -> tabela hash O(1) médio + elimina duplicatas automaticamente",
+      exp: "set é mutável, não garante ordem de inserção nem aceita duplicatas. Mutáveis: list, dict, set · Imutáveis: tuple, str, int.",
+      modify: {
+        prompt: "Qual valor devolve len({1, 2, 2, 3, 3, 3})?",
+        code: "print(len({1, 2, 2, 3, 3, 3}))",
+        expected: "3",
+        normalize: (s) => s.trim(),
+        placeholder: "Ex.: 6",
+        exp: "O set descarta duplicatas e fica {1, 2, 3} → len = 3."
+      }
+    },
+    {
+      id: "p6",
+      type: "input",
+      tag: "Exceções try/except/else/finally · gran_q2580388",
+      title: "Desafio 6 — Ordem real de execução com erro",
+      code:
+`out = []
+try:
+    r = 10 / 0
+except ZeroDivisionError:
+    out.append("E")
+else:
+    out.append("OK")
+finally:
+    out.append("F")
+print("-".join(out))`,
+      ask: "Digite a saída exata:",
+      expected: "E-F",
+      normalize: (s) => s.trim(),
+      placeholder: "Ex.: E-OK-F",
+      trace: "try: 10/0 -> ZeroDivisionError!\nexcept: out=['E']\nelse: PULADO (houve erro)\nfinally: out=['E','F'] (sempre executa)",
+      exp: "else só roda quando NÃO ocorre exceção no try; finally roda SEMPRE.",
+      modify: {
+        prompt: "E se trocarmos '10 / 0' por '10 / 2'? Qual será a saída?",
+        code: "r = 10 / 2  # sem erro!",
+        expected: "OK-F",
+        normalize: (s) => s.trim(),
+        placeholder: "Ex.: E-OK-F",
+        exp: "Sem erro: pula except, executa else ('OK') e executa finally ('F') → saída: OK-F!"
+      }
+    },
+    {
+      id: "p7",
+      type: "choice",
+      tag: "Automação, JSON & Empacotamento · Edital 1.6 / 1.15",
+      title: "Desafio 7 — Boas práticas da Docs Oficial Python 3 / PyPA",
+      code: "# Arquivo seguro, JSON (string vs arquivo), None e pyproject.toml",
+      ask: "Qual combinação resume o padrão moderno (with open / json.loads / pyproject.toml)?",
+      keywords: ["with open", "loads", "pyproject"],
+      options: [
+        "with open(...) fecha o arquivo automaticamente; json.loads() lê string JSON; pyproject.toml é o padrão moderno (Poetry/uv)",
+        "with open(...) exige f.close() manual; json.load() lê string JSON; use 'x == None' em vez de 'x is None'",
+        "FastAPI exige XML obrigatório e não gera OpenAPI; json.dumps() grava direto em arquivo aberto",
+        "Python usa requirements.toml como padrão PEP 518 e não possui ambiente virtual nativo (venv)"
+      ],
+      ansIndex: 0,
+      trace: "with open(...) as f: -> fecha mesmo com exceção\njson.loads(str) / json.dumps(obj) -> 's' de STRING\njson.load(arq)  / json.dump(obj, arq) -> ARQUIVO\nPEP 518/621 -> pyproject.toml + venv + .whl",
+      exp: "Use 'is None' (identidade, nunca == None). FastAPI gera OpenAPI/Swagger automaticamente via type hints + Pydantic.",
+      modify: {
+        prompt: "Para converter uma STRING JSON em dict Python, usa-se json.load() ou json.loads()?",
+        code: 'dados = json.____(\'{"ok": true}\')',
+        expected: "loads",
+        normalize: (s) => normFree(s).replace(/^json\./, "").replace(/\(\)$/, ""),
+        placeholder: "Ex.: load ou loads",
+        exp: "O 's' em json.loads() significa string!"
+      }
+    },
+    {
+      id: "p8",
+      type: "choice",
+      tag: "Pandas & Visualização · fcc_029 / q4341214 / q4406072",
+      title: "Desafio 8 — Trio mais cobrado pela FCC em Dados (2025–2026)",
+      code: "# 1) Média por juiz  2) Preencher nulos  3) Ver quartis e outliers por categoria",
+      ask: "Cite de cabeça (ou abra as opções) as 3 chamadas Pandas/Seaborn:",
+      keywords: ["groupby", "fillna", "boxplot"],
+      options: [
+        'df.groupby("juiz")["tempo"].mean() · df[col].fillna(valor) · Boxplot',
+        'df.group("juiz")["tempo"].avg() · df[col].replaceNull(valor) · Pizza',
+        'df.groupby("juiz")["tempo"].sum() · df[col].dropna(valor) · Dispersão',
+        'df.sort_values("juiz").mean() · df[col].fill(valor) · Barras empilhadas'
+      ],
+      ansIndex: 0,
+      trace: "1) Média por grupo -> groupby('juiz')['tempo'].mean()\n2) Imputar NaN    -> fillna(valor)  [dropna remove]\n3) Quartis/outlier -> Boxplot (Seaborn)",
+      exp: "Evolução temporal pede gráfico de linha (Matplotlib Axes: set_title, set_xlabel, set_ylabel). PySpark: sempre df.limit(1000).toPandas() antes de trazer para RAM.",
+      modify: {
+        prompt: "Para ver a EVOLUÇÃO MENSAL ao longo do tempo, qual tipo de gráfico escolher?",
+        code: "# Série temporal (mês a mês): linha ou boxplot?",
+        expected: "linha",
+        normalize: normFree,
+        placeholder: "Ex.: linha",
+        exp: "Série temporal usa gráfico de LINHA (e no Matplotlib OO usa-se set_title, set_xlabel e set_ylabel)."
+      }
+    }
+  ];
+
+  // ===== ABA 8: HTML5 & SELETORES FCC (8) — PRIMM AO VIVO =====
+  const HTML_ITEMS = [
+    {
+      id: "h1",
+      type: "choice",
+      tag: "Semântica HTML5 · fcc_008 / q4976162 / q4346069",
+      title: "Desafio 1 — Mapeando regiões semânticas da página",
+      code:
+`<!-- Topo (logo/título) · Menu de links · Conteúdo principal único
+     Conteúdo lateral/tangencial · Rodapé -->`,
+      ask: "Qual sequência de tags HTML5 corresponde às 5 regiões?",
+      keywords: ["header", "nav", "main", "aside", "footer"],
+      options: [
+        "<header>, <nav>, <main>, <aside>, <footer>",
+        "<head>, <menu>, <content>, <sidebar>, <bottom>",
+        "<header>, <section>, <body>, <article>, <end>",
+        "<top>, <nav>, <main>, <summary>, <footer>"
+      ],
+      ansIndex: 0,
+      trace: "<header> topo | <nav> links | <main> único conteúdo principal | <aside> lateral/tangencial | <footer> rodapé",
+      exp: "Em HTML5, use sempre tags semânticas no lugar de <div> genéricas e abra o documento com <!DOCTYPE html>.",
+      modify: {
+        prompt: "Qual tag representa um conteúdo INDEPENDENTE e autossuficiente (ex.: uma notícia ou post)?",
+        code: "<!-- <article> ou <aside>? -->",
+        expected: "article",
+        normalize: (s) => normFree(s).replace(/[<>]/g, ""),
+        placeholder: "Ex.: article",
+        exp: "<article> é conteúdo independente/reutilizável; <aside> é conteúdo tangencial/complementar."
+      }
+    },
+    {
+      id: "h2",
+      type: "choice",
+      tag: "Responsividade & Head · gran_q2580516",
+      title: "Desafio 2 — Tag essencial para layout responsivo no mobile",
+      code: "<head>\n  <!-- instrução de viewport aqui -->\n</head>",
+      ask: "Qual meta tag ajusta a largura e o zoom inicial ao dispositivo?",
+      keywords: ["viewport", "device-width", "initial-scale"],
+      options: [
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        '<meta name="responsive" content="width=auto, zoom=1.0">',
+        '<meta http-equiv="viewport" content="device=mobile, scale=100%">',
+        '<link rel="viewport" href="width=device-width, initial-scale=1.0">'
+      ],
+      ansIndex: 0,
+      trace: 'name="viewport" + content="width=device-width, initial-scale=1.0"',
+      exp: "Essa meta tag evita que celulares renderizem a página reduzida como desktop. CSS crítico em <style> no <head> acelera a renderização inicial.",
+      modify: {
+        prompt: "Qual propriedade CSS (no <head>) evita atraso na primeira pintura (First Paint)?",
+        code: "<head><style>/* CSS ______ */</style></head>",
+        expected: "critico",
+        normalize: normFree,
+        placeholder: "Ex.: crítico",
+        exp: "CSS crítico inline no <head> aplica o estilo essencial antes do download do CSS externo."
+      }
+    },
+    {
+      id: "h3",
+      type: "choice",
+      tag: "Multimídia & WCAG · q4342233 / q4341092 / q929603",
+      title: "Desafio 3 — Vídeo acessível + 4 princípios da WCAG",
+      code:
+`<video controls preload="metadata">
+  <source src="aula.mp4" type="video/mp4">
+  <!-- legendas sincronizadas aqui -->
+</video>`,
+      ask: "Qual tag adiciona legendas sincronizadas e quais os 4 princípios POUR da WCAG?",
+      keywords: ["track", "perceptivel", "operavel", "compreensivel", "robusto"],
+      options: [
+        '<track kind="subtitles" src="leg.vtt"> · Perceptível, Operável, Compreensível e Robusto',
+        '<caption kind="subtitles" src="leg.vtt"> · Portável, Organizado, Usável e Rápido',
+        '<subtitle src="leg.vtt"> · Perceptível, Otimizado, Único e Responsivo',
+        '<meta kind="captions" href="leg.vtt"> · Padronizado, Operável, Coeso e Reutilizável'
+      ],
+      ansIndex: 0,
+      trace: "P = Perceptível | O = Operável | U = Compreensível (Understandable) | R = Robusto\nLegenda WebVTT -> <track kind='subtitles' src='...vtt'>",
+      exp: "Em HTML5, <track> dentro de <video> vincula legendas sincronizadas; WCAG se baseia em Perceptível, Operável, Compreensível e Robusto.",
+      modify: {
+        prompt: "Qual atributo em <video> exibe os botões play/pause e volume nativos?",
+        code: '<video ________ preload="metadata">',
+        expected: "controls",
+        normalize: normFree,
+        placeholder: "Ex.: controls",
+        exp: "O atributo booleano controls ativa a barra de controles nativa do navegador."
+      }
+    },
+    {
+      id: "h4",
+      type: "choice",
+      tag: "Tags Cirúrgicas FCC Médio · q1700750 / q1135867 / q2654209",
+      title: "Desafio 4 — <pre>, <wbr> e usemap com # (Run ao vivo)",
+      code:
+`<!-- 1) Preservar espaços/quebras com fonte fixa
+     2) Sugerir ponto seguro de quebra em palavra longa
+     3) Associar imagem ao <map name="brasil"> -->`,
+      liveHtml:
+        `<div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">Renderização real ao vivo (&lt;pre&gt; × &lt;p&gt;):</div>` +
+        `<pre style="margin:0 0 6px;padding:6px;background:var(--card);border:1px solid var(--border);border-radius:6px;">linha 1    4 espaços
+linha 2</pre>` +
+        `<p style="margin:0;padding:6px;background:var(--card);border:1px solid var(--border);border-radius:6px;">linha 1    4 espaços
+linha 2</p>`,
+      ask: "Qual alternativa acerta os 3 recursos exatamente como a FCC cobra?",
+      keywords: ["pre", "wbr", "usemap"],
+      options: [
+        '<pre> · <wbr> · <img src="brasil.jpg" usemap="#brasil">',
+        '<code> · <br> · <img src="brasil.jpg" usemap="brasil">',
+        '<pre> · <nobr> · <img src="brasil.jpg" map="#brasil">',
+        '<tt> · <break> · <img src="brasil.jpg" href="#brasil">'
+      ],
+      ansIndex: 0,
+      trace: "<pre> preserva espaços/quebras (olhe o quadro ao vivo acima!)\n<wbr> sugere quebra opcional em palavra longa\nusemap='#brasil' EXIGE cerquilha '#'!",
+      exp: "Compare acima: o <p> colapsa espaços e ignora a quebra; o <pre> preserva tudo em fonte fixa. Em mapas de imagem, não esqueça o '#' em usemap.",
+      modify: {
+        prompt: "Se o <map name='mapaTCE'> for criado, qual valor exato deve ir no atributo usemap?",
+        code: '<img src="tce.png" usemap="_______">',
+        expected: "#mapatce",
+        normalize: (s) => normFree(s).replace(/["']/g, ""),
+        placeholder: "Ex.: #mapaTCE",
+        exp: "usemap sempre começa com '#' seguido do atributo name do <map>: #mapaTCE."
+      }
+    },
+    {
+      id: "h5",
+      type: "choice",
+      tag: "Formulários HTML5 · PRIMM Ao Vivo (FormData real!)",
+      title: "Desafio 5 — readonly × disabled executado de verdade no navegador",
+      code:
+`<label for="cpf">CPF</label>
+<input id="cpf" name="cpf" value="123" readonly>
+<input id="cod" name="cod" value="999" disabled>`,
+      liveHtml:
+        `<form id="demoFormH5" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">` +
+          `<label for="demoCpf" style="font-size:12px;">CPF (readonly):</label>` +
+          `<input id="demoCpf" name="cpf" value="123" readonly style="width:90px;">` +
+          `<label for="demoCod" style="font-size:12px;">COD (disabled):</label>` +
+          `<input id="demoCod" name="cod" value="999" disabled style="width:90px;">` +
+          `<span id="demoFormOut" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--primary);"></span>` +
+        `</form>`,
+      ask: "Ao enviar (submit) esse formulário HTML, o que realmente vai no payload FormData?",
+      keywords: ["readonly", "disabled"],
+      options: [
+        "readonly (cpf) É enviado no submit; disabled (cod) NÃO é enviado",
+        "disabled (cod) É enviado no submit; readonly (cpf) NÃO é enviado",
+        "Nenhum dos dois é enviado porque nenhum permite digitação",
+        "Ambos são enviados normalmente, mudando apenas a cor da borda"
+      ],
+      ansIndex: 0,
+      onRun: (card) => {
+        const form = card.querySelector("#demoFormH5");
+        const pairs = [...new FormData(form).entries()].map(([k, v]) => k + "=" + v);
+        const txt = "FormData real enviado pelo navegador: { " + (pairs.join(", ") || "vazio") + " }";
+        const out = card.querySelector("#demoFormOut");
+        if (out) out.textContent = "→ " + (pairs.join(", ") || "vazio");
+        return txt;
+      },
+      trace: "new FormData(form) lê apenas campos habilitados -> 'cod' (disabled) é DESCARTADO pelo navegador!",
+      exp: "Pegadinha clássica: disabled bloqueia E exclui do submit; readonly impede edição MAS envia o valor normalmente. <label for='cpf'> liga ao id='cpf'.",
+      modify: {
+        prompt: "Troque mentalmente o atributo de 'cod' de disabled para readonly. O que aparece agora no FormData?",
+        code: '<input id="cod" name="cod" value="999" readonly>',
+        expected: "cpf=123,cod=999",
+        normalize: (s) => s.toLowerCase().replace(/\s+/g, "").replace(/[{}]/g, ""),
+        placeholder: "Ex.: cpf=123, cod=999",
+        onRun: (card) => {
+          const cod = card.querySelector("#demoCod");
+          if (cod) { cod.disabled = false; cod.readOnly = true; }
+          const pairs = [...new FormData(card.querySelector("#demoFormH5")).entries()].map(([k, v]) => k + "=" + v);
+          const out = card.querySelector("#demoFormOut");
+          if (out) out.textContent = "→ " + pairs.join(", ");
+          return "Ao vivo no form agora (ambos readonly): { " + pairs.join(", ") + " }";
+        },
+        exp: "Agora ambos são readonly e vão no submit: cpf=123 e cod=999!"
+      }
+    },
+    {
+      id: "h6",
+      type: "choice",
+      tag: "Web Storage × Cookies · Edital 1.12",
+      title: "Desafio 6 — Onde guardar dados no navegador?",
+      code: "// Comparando localStorage, sessionStorage e Cookies",
+      ask: "Qual mecanismo persiste ao fechar o navegador SEM ir nos headers HTTP?",
+      keywords: ["localstorage"],
+      options: [
+        "localStorage persiste ao fechar o navegador (não vai nos headers HTTP); sessionStorage apaga ao fechar a aba; Cookies vão nas requisições HTTP",
+        "sessionStorage persiste para sempre; localStorage apaga ao fechar a aba; Cookies nunca trafegam no HTTP",
+        "Cookies suportam centenas de MB e não aceitam HttpOnly; localStorage é enviado em todo GET automaticamente",
+        "localStorage e sessionStorage são enviados automaticamente no cabeçalho Cookie em toda requisição ao servidor"
+      ],
+      ansIndex: 0,
+      trace: "localStorage   -> persiste | só cliente (não vai no HTTP)\nsessionStorage -> só aba   | só cliente (não vai no HTTP)\nCookie         -> expiração configurável | VAI em toda req HTTP (HttpOnly/SameSite)",
+      exp: "É exatamente por Cookies irem nas requisições HTTP que existe a flag HttpOnly (protege contra roubo via XSS).",
+      modify: {
+        prompt: "Qual storage é apagado automaticamente quando o usuário fecha a ABA do navegador?",
+        code: "// sessionStorage ou localStorage?",
+        expected: "sessionstorage",
+        normalize: (s) => normFree(s).replace(/\s+/g, ""),
+        placeholder: "Ex.: sessionStorage",
+        exp: "sessionStorage vive apenas durante o ciclo de vida da aba/janela atual."
+      }
+    },
+    {
+      id: "h7",
+      type: "input",
+      tag: "Seletor CSS · PRIMM Ao Vivo (querySelectorAll real!) · fcc_019",
+      title: "Desafio 7 — Link externo sem a classe patrocinado",
+      code:
+`/* Aplique estilo a TODOS os links <a> com target="_blank"
+   que NÃO pertençam à classe "patrocinado". */`,
+      liveHtml:
+        `<div style="font-size:11.5px;color:var(--muted);">DOM real (os links casados ficam VERDES ao rodar!):</div>` +
+        `<div class="live-links" id="demoLinksH7">` +
+          `<a class="live-link" href="#1" target="_blank" onclick="return false;">TCE-GO (_blank)</a>` +
+          `<a class="live-link patrocinado" href="#2" target="_blank" onclick="return false;">Anúncio (_blank .patrocinado)</a>` +
+          `<a class="live-link" href="#3" target="_self" onclick="return false;">Interno (_self)</a>` +
+          `<a class="live-link" href="#4" target="_blank" onclick="return false;">Portal (_blank)</a>` +
+        `</div>`,
+      ask: "Digite o seletor CSS exato:",
+      expected: 'a[target="_blank"]:not(.patrocinado)',
+      normalize: (s) => s.trim().replace(/'/g, '"').replace(/\s+/g, ""),
+      placeholder: 'Ex.: a[target="_blank"]:not(.classe)',
+      onRun: (card, rawSel) => {
+        const box = card.querySelector("#demoLinksH7");
+        box.querySelectorAll("a").forEach((a) => a.classList.remove("matched"));
+        try {
+          const hits = box.querySelectorAll(rawSel);
+          hits.forEach((a) => a.classList.add("matched"));
+          return "querySelectorAll real encontrou " + hits.length + " link(s): " +
+            [...hits].map((a) => a.textContent).join(" | ");
+        } catch (err) {
+          return "Seletor inválido no navegador: " + err.message;
+        }
+      },
+      trace: "a                  -> só tags <a>\n[target=\"_blank\"] -> só externos\n:not(.patrocinado) -> exclui patrocinados\nTudo JUNTO (sem espaço): casa 2 de 4 links acima!",
+      exp: "Um espaço entre 'a' e '[target=...]' mudaria o significado para 'descendente'. Tudo colado aplica todas as condições ao mesmo elemento.",
+      modify: {
+        prompt: "Agora digite o seletor para destacar SOMENTE o link externo QUE TEM a classe .patrocinado:",
+        code: "/* Exatamente o oposto de :not(.patrocinado) */",
+        expected: 'a[target="_blank"].patrocinado',
+        normalize: (s) => s.trim().replace(/'/g, '"').replace(/\s+/g, ""),
+        placeholder: 'Ex.: a[target="_blank"].patrocinado',
+        onRun: (card, rawSel) => {
+          const box = card.querySelector("#demoLinksH7");
+          box.querySelectorAll("a").forEach((a) => a.classList.remove("matched"));
+          try {
+            const hits = box.querySelectorAll(rawSel);
+            hits.forEach((a) => a.classList.add("matched"));
+            return "Ao vivo agora casou " + hits.length + " link(s): " +
+              [...hits].map((a) => a.textContent).join(" | ");
+          } catch (err) {
+            return "Seletor inválido: " + err.message;
+          }
+        },
+        exp: 'Sem :not(...), a[target="_blank"].patrocinado destaca apenas o Anúncio!'
+      }
+    },
+    {
+      id: "h8",
+      type: "choice",
+      tag: "::selection, defer × async & colspan · q2654424",
+      title: "Desafio 8 — Pseudo-elemento, <script> e mesclagem de tabela",
+      code:
+`/* 1) Estilo do texto selecionado pelo mouse
+   2) Script baixa em paralelo e executa em ordem após parse do HTML
+   3) Mesclar 2 células lado a lado (horizontalmente) na tabela */`,
+      liveHtml:
+        `<div class="live-sel-demo" style="font-size:12.5px;margin-bottom:6px;">Arraste o mouse aqui para ver <strong>::selection</strong> real em amarelo!</div>` +
+        `<table class="mini-tbl"><tr><th colspan="2">Cabeçalho com colspan="2"</th></tr><tr><td>Col 1</td><td>Col 2</td></tr></table>`,
+      ask: "Qual alternativa acerta os 3 itens?",
+      keywords: ["::selection", "defer", "colspan"],
+      options: [
+        "::selection · defer · colspan",
+        ":selection · async · rowspan",
+        "::hover · defer · rowspan",
+        "::content-selection · sync · colspan"
+      ],
+      ansIndex: 0,
+      trace: "::selection (2 pontos duplos!) | defer (ordem garantida após HTML) | colspan (horizontal) × rowspan (vertical)",
+      exp: "Arraste o texto acima e observe ::selection ao vivo; na tabela abaixo, colspan='2' une duas colunas lado a lado.",
+      modify: {
+        prompt: "Para mesclar 2 linhas uma SOBRE a outra (verticalmente), usa-se qual atributo?",
+        code: '<td _______="2">Mesclado vertical</td>',
+        expected: "rowspan",
+        normalize: normFree,
+        placeholder: "Ex.: rowspan",
+        exp: "rowspan mescla linhas na vertical; colspan mescla colunas na horizontal."
+      }
+    }
+  ];
+
+  // ===== ABA 9: JSON & XML / XSD (6) — PRIMM AO VIVO =====
+  const JSONXML_ITEMS = [
+    {
+      id: "x1",
+      type: "choice",
+      tag: "JSON Tipos & JSON.parse() ao vivo · gran_q2576120 / gran_q1943402",
+      title: "Desafio 1 — Os 6 tipos oficiais do JSON (RFC 8259)",
+      code: '{ "orgao": "TCE-GO", "ano": 2026, "ativo": true, "itens": [1, 2], "obs": null }',
+      ask: "Quais são os 6 tipos de dados válidos em JSON?",
+      keywords: ["string", "number", "object", "array", "boolean", "null"],
+      options: [
+        "string, number, object, array, boolean e null",
+        "string, int, float, date, boolean e undefined",
+        "string, number, list, tuple, bool e None",
+        "char, number, object, array, function e null"
+      ],
+      ansIndex: 0,
+      onRun: () => {
+        const sample = '{ "orgao": "TCE-GO", "ano": 2026, "ativo": true, "itens": [1, 2], "obs": null }';
+        const parsed = JSON.parse(sample);
+        return "JSON.parse() real aprovou! Tipos lidos: orgao=" + typeof parsed.orgao +
+          ", ano=" + typeof parsed.ano + ", ativo=" + typeof parsed.ativo +
+          ", itens=" + (Array.isArray(parsed.itens) ? "array" : typeof parsed.itens) +
+          ", obs=" + (parsed.obs === null ? "null" : typeof parsed.obs);
+      },
+      trace: "JSON tem APENAS 6 tipos: string | number | object | array | boolean | null\nNÃO existem: date, undefined, function, comentários // nem vírgula final!",
+      exp: "JSON exige aspas duplas em TODAS as chaves e strings. Validar sintaxe JSON NÃO valida regra de negócio (isso fica no back-end).",
+      modify: {
+        prompt: "Corrija o JSON inválido abaixo até o JSON.parse() real do navegador aprovar (mantenha orgao = TCE-GO e ativo = true):",
+        code: "{'orgao': 'TCE-GO', \"ativo\": true,}",
+        expected: '{"orgao": "TCE-GO", "ativo": true}',
+        placeholder: 'Digite o JSON corrigido aqui...',
+        validate: (raw) => {
+          try {
+            const obj = JSON.parse(raw);
+            const match = obj && typeof obj === "object" && obj.orgao === "TCE-GO" && obj.ativo === true;
+            return {
+              ok: match,
+              msg: match
+                ? "JSON.parse() real APROVOU: " + JSON.stringify(obj)
+                : "JSON válido, mas confira os campos (orgao deve ser \"TCE-GO\" e ativo deve ser true). Lido: " + JSON.stringify(obj)
+            };
+          } catch (err) {
+            return { ok: false, msg: "Erro real do JSON.parse(): " + err.message };
+          }
+        },
+        exp: "JSON não aceita aspas simples nem vírgula final (trailing comma)."
+      }
+    },
+    {
+      id: "x2",
+      type: "choice",
+      tag: "XML Bem Formado × Válido & DOMParser ao vivo · gran_q912348 / fcc_014",
+      title: "Desafio 2 — Diferença entre bem formado e válido",
+      code:
+`<?xml version="1.0" encoding="UTF-8"?>
+<processo><nome>Ana</nome></processo>`,
+      ask: "Para um XML bem formado também ser considerado VÁLIDO, ele deve obedecer a quais especificações?",
+      keywords: ["schema", "dtd"],
+      options: [
+        "XML Schema (XSD) ou DTD",
+        "CSS3 ou JavaScript",
+        "HTML5 ou JSON Schema",
+        "YAML ou OpenAPI"
+      ],
+      ansIndex: 0,
+      onRun: () => {
+        const xml = '<?xml version="1.0" encoding="UTF-8"?><processo><nome>Ana</nome></processo>';
+        const doc = new DOMParser().parseFromString(xml, "application/xml");
+        const err = doc.querySelector("parsererror");
+        return err ? "DOMParser acusou erro!" : "DOMParser real confirmou: XML BEM FORMADO (raiz: <" + doc.documentElement.tagName + ">)!";
+      },
+      trace: "Bem formado = sintaxe XML OK (1 único nó raiz, tags fechadas, case-sensitive)\nVálido = Bem formado + conformidade com XSD (estrutura + tipos/valores) ou DTD",
+      exp: "XSD supera DTD porque é escrito em XML, suporta namespaces/tipos e valida estrutura E valores dos elementos (fcc_014).",
+      modify: {
+        prompt: "O XML abaixo tem erro de case-sensitive. Corrija até o DOMParser() real do navegador aprovar (com <processo> contendo Ana):",
+        code: "<processo><Nome>Ana</nome></processo>",
+        expected: "<processo><nome>Ana</nome></processo>",
+        placeholder: "Ex.: <processo><nome>Ana</nome></processo>",
+        validate: (raw) => {
+          const doc = new DOMParser().parseFromString(raw, "application/xml");
+          const err = doc.querySelector("parsererror");
+          if (err) {
+            return { ok: false, msg: "DOMParser real rejeitou: erro de sintaxe XML (confira maiúsculas/minúsculas e fechamento das tags)." };
+          }
+          const rootOk = doc.documentElement && doc.documentElement.tagName === "processo";
+          const txtOk = (doc.documentElement.textContent || "").trim() === "Ana";
+          return {
+            ok: Boolean(rootOk && txtOk),
+            msg: rootOk && txtOk
+              ? "DOMParser real APROVOU! Raiz <processo>, conteúdo: \"" + doc.documentElement.textContent.trim() + "\"."
+              : "XML bem formado, mas mantenha a raiz <processo> com o texto Ana."
+          };
+        },
+        exp: "Em XML, tags são case-sensitive: <Nome> e </nome> são nomes diferentes e quebram o parser!"
+      }
+    },
+    {
+      id: "x3",
+      type: "input",
+      tag: "XSD Restrições · gran_q2580601 / gran_q2654215 / gran_q2651275",
+      title: "Desafio 3 — Tag XSD para expressão regular (pattern)",
+      code:
+`<xs:element name="cargo">
+  <xs:simpleType>
+    <xs:restriction base="xs:string">
+      <!-- somente 1 letra minúscula: [a-z] -->
+    </xs:restriction>
+  </xs:simpleType>
+</xs:element>`,
+      ask: "Digite a tag XSD exata para aplicar o padrão [a-z]:",
+      expected: '<xs:pattern value="[a-z]"/>',
+      normalize: (s) => s.trim().replace(/'/g, '"').replace(/\s+/g, " ").replace(/\s*\/>/g, "/>"),
+      placeholder: 'Ex.: <xs:pattern value="[a-z]"/>',
+      trace: "Dentro de <xs:restriction base=\"xs:string\">:\n• regex        -> <xs:pattern value=\"...\"/>\n• tamanho exato -> <xs:length value=\"9\"/>\n• faixa        -> minLength / maxLength / minInclusive / maxInclusive",
+      exp: "A tag <xs:pattern value=\"[a-z]\"/> caiu 2× na FCC Nível Médio (2022)!",
+      modify: {
+        prompt: "Agora digite a tag XSD para exigir EXATAMENTE 9 caracteres na senha (gran_q2651275):",
+        code: '<xs:restriction base="xs:string">\n  <!-- exatamente 9 caracteres -->\n</xs:restriction>',
+        expected: '<xs:length value="9"/>',
+        normalize: (s) => s.trim().replace(/'/g, '"').replace(/\s+/g, " ").replace(/\s*\/>/g, "/>"),
+        placeholder: 'Ex.: <xs:length value="9"/>',
+        exp: "Para tamanho exato em XSD usa-se <xs:length value=\"9\"/> (não size nem exactLength)."
+      }
+    },
+    {
+      id: "x4",
+      type: "input",
+      tag: "XSD Atributo & Enumeration · fcc_027 / gran_q3079962",
+      title: "Desafio 4 — Tornando um atributo obrigatório no XSD",
+      code: '<xs:attribute name="cidade" type="xs:string" ________ />',
+      ask: "No XML Schema, atributos são opcionais por padrão. Qual par atributo=valor torna obrigatório?",
+      expected: 'use="required"',
+      normalize: (s) => s.trim().replace(/'/g, '"').replace(/\s+/g, ""),
+      placeholder: 'Ex.: use="required"',
+      trace: 'XSD <xs:attribute>: padrão = optional | obrigatório = use="required"\nDTD <!ATTLIST>: obrigatório = #REQUIRED | opcional = #IMPLIED | fixo = #FIXED',
+      exp: "Não misture XSD (use=\"required\") com DTD (#REQUIRED)! São as duas pegadinhas favoritas da FCC.",
+      modify: {
+        prompt: "Qual tag XSD restringe um campo a uma LISTA FECHADA de valores (ex.: 'Campinas' ou 'São Paulo')?",
+        code: '<xs:restriction base="xs:string">\n  <____________ value="Campinas"/>\n  <____________ value="São Paulo"/>\n</xs:restriction>',
+        expected: "xs:enumeration",
+        normalize: (s) => {
+          const n = normFree(s);
+          if (n.includes("enumeration")) return "xs:enumeration";
+          return n.replace(/[<>/\s]/g, "").replace(/^xs:/, "xs:").replace(/^enumeration$/, "xs:enumeration");
+        },
+        placeholder: "Ex.: xs:enumeration",
+        exp: "<xs:enumeration value=\"...\"/> define os valores permitidos em lista fechada (gran_q3079962)."
+      }
+    },
+    {
+      id: "x5",
+      type: "input",
+      tag: "DTD <!ATTLIST> & <!DOCTYPE> · gran_q2654214 / q1155140 / q1943395",
+      title: "Desafio 5 — Atributo obrigatório em DTD (3 erros seus!)",
+      code:
+`<!-- Tag XML: <person number="9876" />
+     Declare no DTD o atributo number de person como texto (CDATA) e obrigatório -->`,
+      ask: "Digite a declaração DTD completa:",
+      expected: "<!ATTLIST person number CDATA #REQUIRED>",
+      normalize: (s) => s.trim().toUpperCase().replace(/\s+/g, " ").replace(/\s*>/g, ">"),
+      placeholder: "Ex.: <!ATTLIST elem attr CDATA #REQUIRED>",
+      trace: "Sintaxe fixa: <!ATTLIST <elemento> <atributo> <tipo> <padrão>>\n• <tipo> texto livre = CDATA\n• obrigatório = #REQUIRED  |  opcional = #IMPLIED",
+      exp: "Caiu 2× na FCC Nível Médio (q2654214 e q1155140)! Para filhos em sequência usa-se <!ELEMENT processo (id,data,vara)>.",
+      modify: {
+        prompt: "Qual linha vincula um DTD externo local 'Contribuinte.dtd' ao elemento raiz 'contribuinte'?",
+        code: '<?xml version="1.0" encoding="UTF-8"?>\n<!-- linha DOCTYPE aqui -->',
+        expected: '<!DOCTYPE contribuinte SYSTEM "Contribuinte.dtd">',
+        normalize: (s) => s.trim().replace(/'/g, '"').replace(/\s+/g, " ").replace(/\s*>/g, ">").toLowerCase(),
+        placeholder: 'Ex.: <!DOCTYPE raiz SYSTEM "arquivo.dtd">',
+        exp: "DTD externo local usa a palavra-chave SYSTEM: <!DOCTYPE contribuinte SYSTEM \"Contribuinte.dtd\"> (gran_q1943395)."
+      }
+    },
+    {
+      id: "x6",
+      type: "choice",
+      tag: "XSD Element, XPath & Semiestruturados · q1155132 / q4330198 / q4406800",
+      title: "Desafio 6 — Declaração tipada, consulta XML e classificação de dados",
+      code:
+`<!-- 1) Declarar elemento 'cliente' como string no XSD
+     2) Consultar nós/caminhos dentro de um documento XML
+     3) Classificação de JSON e XML quanto à estrutura -->`,
+      ask: "Cite de cabeça (ou abra as opções) os 3 conceitos:",
+      keywords: ["xs:element", "xpath", "semiestruturado"],
+      options: [
+        '<xs:element name="cliente" type="xs:string"/> · XPath · semiestruturados',
+        '<xs:tag name="cliente" value="string"/> · XQueryCSS · estruturados',
+        '<element cliente="xs:string"/> · JSONPath · não estruturados',
+        '<xs:string name="cliente"/> · XSLT · tabulares rígidos'
+      ],
+      ansIndex: 0,
+      trace: '1) XSD elemento -> <xs:element name="cliente" type="xs:string"/>\n2) Consulta XML -> XPath\n3) JSON & XML   -> dados SEMIESTRUTURADOS (hierárquicos/autodescritivos)',
+      exp: "Estruturados = tabelas SQL rígidas; semiestruturados = HTML/XML/JSON (esquema flexível); não estruturados = texto livre, imagem, áudio, vídeo.",
+      modify: {
+        prompt: "Qual atributo XML evita colisão de nomes entre elementos de origens diferentes (namespaces)?",
+        code: '<orgao ______="urn:tce-go"><nome>TCE-GO</nome></orgao>',
+        expected: "xmlns",
+        normalize: normFree,
+        placeholder: "Ex.: xmlns",
+        exp: "xmlns (XML Namespace) define o namespace para evitar conflito entre tags com o mesmo nome."
+      }
+    }
+  ];
+
+  // ===== ABA 10: INFRA, SHELL, AD & K8S (8) — PRIMM =====
+  const INFRA_ITEMS = [
+    {
+      id: "k1",
+      type: "choice",
+      tag: "3.1 · Memória Virtual & MMU · q2651352 / q2654250",
+      title: "Desafio 1 — O que faz a MMU e a memória virtual?",
+      code: "Endereço Lógico (programa) ──► [  MMU  ] ──► Endereço Físico (RAM)",
+      ask: "Qual a função da MMU e o que a paginação divide?",
+      keywords: ["mmu", "fisic"],
+      options: [
+        "MMU traduz endereços lógicos em físicos (RAM) e aplica proteção; paginação divide lógico em páginas e físico em quadros (frames)",
+        "MMU substitui a CPU no escalonamento de threads e desabilita a memória virtual em sistemas de 64 bits",
+        "Memória virtual vincula rigidamente o código do programa ao endereço físico fixo da RAM",
+        "Paginação grava apenas em cache L1 sem usar tabela de páginas"
+      ],
+      ansIndex: 0,
+      trace: "MMU (hardware): traduz virtual/lógico -> físico (RAM) + proteção\nPaginação: espaço lógico = páginas | memória física = quadros (frames) de tamanho fixo",
+      exp: "A memória virtual desvincula o programa dos endereços físicos reais da RAM (q2654250). A MMU é o hardware que faz a tradução em tempo de execução (q2651352).",
+      modify: {
+        prompt: "No escalonamento preemptivo Round-Robin (q1106662), qual estrutura organiza os processos prontos?",
+        code: "P1 -> P2 -> P3 -> P1 -> ... (quantum fixo)",
+        expected: "fila circular",
+        normalize: normFree,
+        placeholder: "Ex.: fila circular",
+        exp: "Round-Robin reparte o tempo da CPU de forma uniforme usando uma fila circular!"
+      }
+    },
+    {
+      id: "k2",
+      type: "input",
+      tag: "3.2 · Linux chmod Octal · gran_q1106703",
+      title: "Desafio 2 — Permissão octal r=4, w=2, x=1",
+      code:
+`# Dê leitura+escrita ao DONO, só leitura ao GRUPO e nada a OUTROS
+# no arquivo: trf4r.sh`,
+      ask: "Digite o comando chmod completo:",
+      expected: "chmod 640 trf4r.sh",
+      normalize: (s) => s.trim().replace(/\s+/g, " ").toLowerCase(),
+      placeholder: "Ex.: chmod 640 trf4r.sh",
+      trace: "r=4, w=2, x=1\nDono (rw-) = 4+2 = 6 | Grupo (r--) = 4 | Outros (---) = 0\nResultado: chmod 640 trf4r.sh",
+      exp: "Ordem fixa dos 3 dígitos octais: Dono / Grupo / Outros (gran_q1106703).",
+      modify: {
+        prompt: "Agora dê rwxr-x--- (dono tudo, grupo lê+executa, outros nada) ao arquivo deploy.sh:",
+        code: "# rwxr-x--- em deploy.sh",
+        expected: "chmod 750 deploy.sh",
+        normalize: (s) => s.trim().replace(/\s+/g, " ").toLowerCase(),
+        placeholder: "Ex.: chmod 750 deploy.sh",
+        exp: "rwx = 7 (4+2+1), r-x = 5 (4+1), --- = 0 → chmod 750 deploy.sh."
+      }
+    },
+    {
+      id: "k3",
+      type: "choice",
+      tag: "3.2 · Shell Bash & PowerShell · q2071360 / q1106705 / q1135806",
+      title: "Desafio 3 — Trio pendente de Bash na FCC Médio",
+      code:
+`# 1) Arquivo para salvar alias permanentes no Bash do usuário
+# 2) Comando para monitorar processos ordenados por CPU em tempo real
+# 3) Comando que busca palavras-chave nas páginas man`,
+      ask: "Quais são os 3 nomes exatamente?",
+      keywords: ["bashrc", "top", "apropos"],
+      options: [
+        ".bashrc · top · apropos",
+        ".bash_history · cat · which",
+        "/etc/passwd · df · find",
+        "/etc/hosts · ls -i · grep"
+      ],
+      ansIndex: 0,
+      trace: "alias permanente -> ~/.bashrc | monitor dinâmico CPU -> top | busca no man -> apropos\nPowerShell: Verbo-Substantivo (ex.: Get-Process) trafega OBJETOS .NET no pipeline!",
+      exp: "Lembre também: cp -p preserva permissões/dono/data (q953157); /etc/exports configura compartilhamento NFS (q953163); shell:startup inicia programas no Windows (q998666).",
+      modify: {
+        prompt: "No terminal Bash, qual combinação de teclas exibe o comando anterior (igual seta ↑) (q953158)?",
+        code: "# Atalho de teclado: Ctrl + ?",
+        expected: "ctrl+p",
+        normalize: (s) => normFree(s).replace(/\s+/g, ""),
+        placeholder: "Ex.: Ctrl+P",
+        exp: "Ctrl+P (previous) traz o comando anterior no histórico do Bash!"
+      }
+    },
+    {
+      id: "k4",
+      type: "choice",
+      tag: "3.3 · Active Directory & LDAP · q1067752 / fcc_052 / q2651339",
+      title: "Desafio 4 — Banco do AD, ordem GPO e escopo Global",
+      code:
+`1) Arquivo de banco de dados do Active Directory
+2) Ordem padrão de processamento das GPOs não impostas
+3) Escopo de grupo que recebe permissões em qualquer domínio da floresta`,
+      ask: "Qual alternativa acerta os 3 itens do AD?",
+      keywords: ["ntds.dit", "lsdou", "global"],
+      options: [
+        "ntds.dit · LSDOU (Local → Site → Domínio → OU) · Global",
+        "edb.log · UODSL (OU → Domínio → Site → Local) · Local de Domínio",
+        "sam.db · LDAP → DNS → Kerberos → GPO · Somente Máquina",
+        "ldap.conf · Site → OU → Local → Domínio · Desconhecido"
+      ],
+      ansIndex: 0,
+      trace: "ntds.dit = banco do AD (caiu 3x!) | edb.log = transações\nLSDOU = Local -> Site -> Domínio -> OU (última aplicada vence!)\nldap.conf = acesso dos clientes OpenLDAP (Linux)",
+      exp: "No AD, o arquivo central é ntds.dit (q1067752, q935716, q4341089); sem Enforce, a última GPO (OU) sobrescreve as anteriores (fcc_052).",
+      modify: {
+        prompt: "No acesso VIA REDE com NTFS = Controle Total e Compartilhamento = Leitura, qual permissão prevalece (q2651378)?",
+        code: "Rede = NTFS (Controle Total) ∩ Share (Leitura)",
+        expected: "leitura",
+        normalize: normFree,
+        placeholder: "Ex.: Leitura",
+        exp: "Na rede, cruza-se NTFS × Compartilhamento e sempre prevalece a mais restritiva: Leitura!"
+      }
+    },
+    {
+      id: "k5",
+      type: "choice",
+      tag: "3.8 · Firewalls & Camadas · q2576146 / q3944288 / q3080030",
+      title: "Desafio 5 — Stateful × NGFW × WAF",
+      code:
+`1) Mantém tabela com o estado das conexões de rede
+2) Vai além do stateful adicionando DPI + IPS + consciência de aplicação
+3) Protege camada 7 (HTTP/HTTPS) contra SQLi, XSS e DDoS web`,
+      ask: "Identifique os 3 firewalls em ordem:",
+      keywords: ["stateful", "ngfw", "waf"],
+      options: [
+        "Stateful Inspection · NGFW · WAF",
+        "Stateless · Proxy Transparente · Switch L2",
+        "WAF · UTM · Roteador OSPF",
+        "IDS · DMZ · Hub ativo"
+      ],
+      ansIndex: 0,
+      trace: "Stateful = tabela de estado | NGFW = DPI + IPS + App (sem backup!) | WAF = L7 HTTP/HTTPS\nDMZ + default deny = bloqueia tudo que não for explicitamente liberado",
+      exp: "WAF não filtra DNS/ICMP — apenas HTTP/HTTPS (q3080030). NGFW faz inspeção profunda de pacotes (DPI) + IPS (q3944288).",
+      modify: {
+        prompt: "Qual sistema atua inline e BLOQUEIA/REJEITA pacotes maliciosos automaticamente: IDS ou IPS (q1136048)?",
+        code: "// IDS (detecta/alerta) ou IPS (rejeita inline)?",
+        expected: "ips",
+        normalize: normFree,
+        placeholder: "Ex.: IPS",
+        exp: "IPS (Intrusion Prevention System) age inline e descarta/rejeita tráfego malicioso; IDS apenas detecta e alerta!"
+      }
+    },
+    {
+      id: "k6",
+      type: "choice",
+      tag: "3.8 · VPN, Balanceamento & Proxy · fcc_032 / fcc_044 / q953178",
+      title: "Desafio 6 — IPsec, SSL Offloading e Proxy Transparente",
+      code:
+`1) VPN site-to-site entre 2 firewalls (com IKEv2)
+2) Balanceador descriptografa TLS na borda para poupar CPU dos servidores
+3) Dispensa configurar endereço de proxy manualmente em cada estação`,
+      ask: "Qual combinação corresponde aos 3 conceitos?",
+      keywords: ["ipsec", "offloading", "transparente"],
+      options: [
+        "IPsec (modo túnel) · SSL Offloading · Proxy transparente",
+        "PPTP · Round-Robin DNS · Proxy reverso anônimo",
+        "Telnet · NAT estático · Proxy SOCKS manual",
+        "HTTP/2 · DHCP Relay · Proxy explícito"
+      ],
+      ansIndex: 0,
+      trace: "Site-to-site = IPsec modo túnel + IKEv2 (fcc_032)\nTerminação TLS no balanceador = SSL Offloading (fcc_044)\nSem configurar cada PC = Proxy transparente (q953178)",
+      exp: "OSPF também faz balanceamento de carga entre rotas de mesmo custo (q2576138).",
+      modify: {
+        prompt: "Qual tipo de VPN permite acesso remoto direto pelo navegador HTML5/HTTPS, sem instalar cliente no PC pessoal (q2576150)?",
+        code: "// Cite SSL, TLS ou clientless:",
+        expected: "VPN SSL/TLS clientless (Web VPN)",
+        placeholder: "Ex.: SSL/TLS clientless",
+        validate: (raw) => {
+          const n = normFree(raw);
+          const ok = n.includes("ssl") || n.includes("tls") || n.includes("clientless") || n.includes("web vpn") || n.includes("sem cliente");
+          return {
+            ok,
+            msg: ok
+              ? "Identificado corretamente! É a VPN SSL/TLS clientless baseada em navegador HTTPS."
+              : "Dica: pense no protocolo que substituiu o SSL no HTTPS ou no termo 'clientless' (sem cliente)."
+          };
+        },
+        exp: "VPN SSL/TLS clientless (Web VPN) dispensa instalação de software dedicado no dispositivo pessoal!"
+      }
+    },
+    {
+      id: "k7",
+      type: "input",
+      tag: "7.7 · Docker CLI & Rede Bridge · fcc_080 / q4942054",
+      title: "Desafio 7 — Subindo contêiner em segundo plano com porta",
+      code:
+`# Execute a imagem api:1 em segundo plano (-d)
+# mapeando porta 80 do HOST para 8080 do CONTAINER`,
+      ask: "Digite o comando docker run completo:",
+      expected: "docker run -d -p 80:8080 api:1",
+      normalize: (s) => {
+        const t = s.trim().replace(/\s+/g, " ").toLowerCase();
+        return t.replace("docker run -p 80:8080 -d api:1", "docker run -d -p 80:8080 api:1");
+      },
+      placeholder: "Ex.: docker run -d -p 80:8080 api:1",
+      trace: "-d = detached (segundo plano)\n-p HOST:CONTAINER -> 80 do host aponta para 8080 do container\nHypervisor Tipo 1 (bare-metal): VMware ESX/ESXi e Hyper-V",
+      exp: "Sempre HOST:CONTAINER! Ferramentas citadas pela FCC: Dockerfile, Docker Swarm, Docker Desktop, Rancher (q2580637) e Kubernetes (q2475206).",
+      modify: {
+        prompt: "Na rede bridge PADRÃO do Docker, um contêiner 'api' consegue resolver 'db' automaticamente pelo nome (sim ou nao)? (q4942054)",
+        code: "docker run --name db ...  (rede bridge padrão)\ndocker run --name api ... (tenta ping db)",
+        expected: "nao",
+        normalize: (s) => normFree(s),
+        placeholder: "Ex.: sim ou nao",
+        exp: "NÃO! A bridge padrão não oferece DNS interno automático por nome — crie uma rede bridge definida pelo usuário (docker network create)."
+      }
+    },
+    {
+      id: "k8",
+      type: "choice",
+      tag: "7.8 · Kubernetes Hooks & Objetos · q2575948 / fcc_072",
+      title: "Desafio 8 — Lifecycle Hooks, Deployment e Control Plane",
+      code:
+`1) Hooks de ciclo de vida do contêiner acionados pelo kubelet
+2) Objeto stateless que gerencia ReplicaSet para manter réplicas
+3) Banco chave-valor do estado do cluster`,
+      ask: "Cite os 2 hooks e o objeto de réplicas (em ordem):",
+      keywords: ["poststart", "prestop", "deployment"],
+      options: [
+        "PostStart e PreStop · Deployment → ReplicaSet · etcd",
+        "HookStart e HookStop · SwarmSet · kube-proxy",
+        "BeforeRun e AfterKill · DaemonSet · containerd",
+        "OnBoot e OnExit · ConfigMap · Ingress"
+      ],
+      ansIndex: 0,
+      trace: "kubelet hooks: PostStart e PreStop (2 erros seus em q2575948!)\nStateless: Deployment -> ReplicaSet -> Pod -> Contêiner\nEstado do cluster: etcd",
+      exp: "Não existe 'SwarmSet' no Kubernetes (distrator clássico FCC)! Control Plane = kube-apiserver, etcd, kube-scheduler e kube-controller-manager.",
+      modify: {
+        prompt: "Qual componente do Control Plane ESCOLHE o nó (Worker) onde um Pod pendente será alocado?",
+        code: "// kube-scheduler ou kube-controller-manager?",
+        expected: "kube-scheduler",
+        normalize: (s) => normFree(s),
+        validate: (raw) => {
+          const n = normFree(raw);
+          const ok = n.includes("scheduler");
+          return {
+            ok,
+            msg: ok
+              ? "Exato! kube-scheduler apenas escolhe o nó; quem mantém as réplicas é o kube-controller-manager."
+              : "Cuidado com a pegadinha: scheduler = escolhe nó; controller-manager = mantém réplicas."
+          };
+        },
+        exp: "Pegadinha campeã da FCC: kube-scheduler escolhe o nó; kube-controller-manager reconcilia o número desejado de réplicas."
+      }
+    }
+  ];
+
+  renderPrimmSection(JAVA_ITEMS, "javaList");
+  renderPrimmSection(PY_ITEMS, "pyList");
+  renderPrimmSection(HTML_ITEMS, "htmlList");
+  renderPrimmSection(JSONXML_ITEMS, "jsonXmlList");
+  renderPrimmSection(INFRA_ITEMS, "infraList");
 
   updateStats();
 })();
